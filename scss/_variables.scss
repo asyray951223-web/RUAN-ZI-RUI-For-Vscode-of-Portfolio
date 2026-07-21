@@ -1,0 +1,40 @@
+// ===== 變數（SCSS 變數統一用 kebab-case）=====
+
+// 品牌色彩
+$primary-color: #2c3e50;
+$accent-color: #d85a30;
+$text-muted: #8a8f98;
+$text-soft: #5a6572; // 內文次要文字（比 muted 深一點，維持可讀性）
+$bg-alt: #f7f8fa;
+$border-color: #e3e6ea;
+
+// ===== VS Code Dark+ 殼配色 =====
+$vsc-bg-editor: #1e1e1e;   // 編輯區
+$vsc-bg-side: #252526;     // 檔案總管、非 active 分頁
+$vsc-bg-activity: #333333; // 活動列
+$vsc-bg-titlebar: #3c3c3c; // 標題列
+$vsc-border: #454545;
+$vsc-text: #d4d4d4;        // 編輯區文字
+$vsc-text-dim: #858585;    // 行號、非 active 文字
+$vsc-hover: #2a2d2e;       // 檔案樹 hover
+$vsc-selected: #37373d;    // 檔案樹選取
+
+// 語法高亮（Dark+）
+$syn-key: #9cdcfe;
+$syn-string: #ce9178;
+$syn-comment: #6a9955;
+$syn-number: #b5cea8;
+
+// 字型
+$font-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+
+// 間距與版型
+$spacing-unit: 8px;
+$content-max-width: 820px;
+$titlebar-h: 40px;
+$statusbar-h: 24px;
+$activitybar-w: 48px;
+$explorer-w: 240px;
+
+// RWD 斷點：小於此寬度時檔案總管收成抽屜
+$breakpoint-mobile: 900px;

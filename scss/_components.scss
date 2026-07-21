@@ -1,0 +1,288 @@
+@use "sass:math";
+@use "variables" as *;
+
+// ===== 按鈕 =====
+.btn {
+  display: inline-block;
+  padding: $spacing-unit ($spacing-unit * 3);
+  background: $accent-color;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  // 次要按鈕（描邊）：用於 PDF 下載等
+  &--ghost {
+    background: transparent;
+    color: $accent-color;
+    border: 1px solid $accent-color;
+
+    &:hover {
+      background: rgba($accent-color, 0.08);
+      opacity: 1;
+    }
+  }
+}
+
+// ===== 履歷時間軸（dl）=====
+.timeline {
+  margin: 0 0 $spacing-unit * 3;
+  padding-left: $spacing-unit * 3;
+  border-left: 2px solid $border-color;
+
+  dt {
+    position: relative;
+    font-weight: 700;
+
+    // 圓點對齊左側 2px 豎線：-24px（padding）- 5px（圓點半徑 + 線寬修正）
+    &::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $accent-color;
+    }
+  }
+
+  dd {
+    margin: math.div($spacing-unit, 2) 0 ($spacing-unit * 3);
+    color: $text-soft;
+    font-size: 14px;
+  }
+
+  &__period {
+    font-weight: 400;
+    font-size: 13px;
+    color: $text-muted;
+    margin-left: $spacing-unit;
+  }
+}
+
+// ===== 作品卡片格 =====
+.works-grid {
+  list-style: none;
+  margin: 0 0 $spacing-unit * 2;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $spacing-unit * 3;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.12);
+  }
+
+  &__cover {
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #e8ecf1, #f7f8fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-muted;
+    font-size: 13px;
+  }
+
+  &__body {
+    padding: $spacing-unit * 2;
+  }
+
+  &__title {
+    margin: 0 0 math.div($spacing-unit, 2);
+    font-size: 16px;
+  }
+
+  &__desc {
+    margin: 0 0 $spacing-unit;
+    font-size: 13px;
+    color: $text-soft;
+  }
+
+  &__role {
+    margin: $spacing-unit 0 0;
+    font-size: 12px;
+    color: $text-muted;
+  }
+}
+
+// 子頁（Case Study）的封面佔位圖
+.page-cover {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #e8ecf1, #f7f8fa);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-muted;
+  font-size: 14px;
+  margin-bottom: $spacing-unit * 4;
+}
+
+// ===== 標籤（作品使用技術）=====
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: math.div($spacing-unit, 2);
+}
+
+.tag {
+  font-size: 12px;
+  padding: 2px $spacing-unit;
+  border-radius: 999px;
+  background: $bg-alt;
+  border: 1px solid $border-color;
+  color: $text-soft;
+}
+
+// ===== 技能 pill（依熟練度：實心／淺色／描邊）=====
+.skills-group {
+  margin-bottom: $spacing-unit * 3;
+
+  h3 {
+    font-size: 15px;
+    margin: 0 0 $spacing-unit;
+  }
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-unit;
+}
+
+.skill-pill {
+  font-size: 13px;
+  padding: math.div($spacing-unit, 2) ($spacing-unit * 2);
+  border-radius: 999px;
+
+  // 常用
+  &--high {
+    background: $primary-color;
+    color: #fff;
+  }
+
+  // 熟悉
+  &--mid {
+    background: #e8ecf1;
+    color: $primary-color;
+  }
+
+  // 基礎（學習中）
+  &--low {
+    background: transparent;
+    border: 1px solid $border-color;
+    color: $text-muted;
+  }
+}
+
+.skills-legend {
+  font-size: 12px;
+  color: $text-muted;
+}
+
+// ===== 學習紀錄列表 =====
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: $spacing-unit * 2;
+    align-items: baseline;
+    padding: ($spacing-unit * 1.5) 0;
+    border-bottom: 1px solid $border-color;
+  }
+
+  time {
+    font-size: 13px;
+    color: $text-muted;
+    white-space: nowrap;
+  }
+
+  a {
+    color: $primary-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $accent-color;
+    }
+  }
+}
+
+.notes-more {
+  display: inline-block;
+  margin-top: $spacing-unit * 2;
+  font-size: 14px;
+  color: $accent-color;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ===== 校園經歷條列 =====
+.activity-list {
+  margin: 0;
+  padding-left: $spacing-unit * 2.5;
+
+  li {
+    margin-bottom: $spacing-unit * 1.5;
+  }
+}
+
+// ===== 聯絡表單 =====
+form {
+  div {
+    margin-bottom: $spacing-unit * 2;
+  }
+
+  label {
+    display: block;
+    margin-bottom: math.div($spacing-unit, 2);
+    font-size: 14px;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: $spacing-unit;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+}
+
+// ===== Case Study 內文區塊 =====
+.case-study section {
+  margin-bottom: $spacing-unit * 5;
+}

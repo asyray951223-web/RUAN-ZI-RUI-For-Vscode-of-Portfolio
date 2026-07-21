@@ -1,0 +1,931 @@
+@use "sass:math";
+@use "variables" as *;
+
+// =====================================================
+// VS Code 編輯器視窗殼（僅主頁 body.vscode 使用）
+// 結構：titlebar / workbench(activitybar+explorer+editor-area) / statusbar
+// 配色走 CSS 變數：--*，讓 ⚙ 可即時切換 Dark+ ↔ Light 主題
+// =====================================================
+
+body.vscode {
+  // Dark+（預設）
+  --bg-editor: #{$vsc-bg-editor};
+  --bg-side: #{$vsc-bg-side};
+  --bg-activity: #{$vsc-bg-activity};
+  --bg-titlebar: #{$vsc-bg-titlebar};
+  --titlebar-text: #e8e8e8;
+  --border: #{$vsc-border};
+  --text: #{$vsc-text};
+  --text-dim: #{$vsc-text-dim};
+  --hover: #{$vsc-hover};
+  --selected: #{$vsc-selected};
+  --syn-key: #{$syn-key};
+  --syn-string: #{$syn-string};
+  --syn-comment: #{$syn-comment};
+  --syn-number: #{$syn-number};
+  --explorer-w: #{$explorer-w};
+
+  background: var(--bg-editor);
+  color: var(--text);
+}
+
+// Light 主題（⚙ 切換；活動列維持深色，仿 VS Code Light+）
+body.vscode.theme-light {
+  --bg-editor: #ffffff;
+  --bg-side: #f3f3f3;
+  --bg-activity: #2c2c2c;
+  --bg-titlebar: #dddddd;
+  --titlebar-text: #333333;
+  --border: #d4d4d4;
+  --text: #3b3b3b;
+  --text-dim: #6c6c6c;
+  --hover: #e8e8e8;
+  --selected: #e4e6f1;
+  --syn-key: #0451a5;
+  --syn-string: #a31515;
+  --syn-comment: #008000;
+  --syn-number: #098658;
+}
+
+.vscode-window {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh; // 行動瀏覽器工具列收合時的正確視高
+}
+
+// ===== 標題列 =====
+.titlebar {
+  flex: none;
+  height: $titlebar-h;
+  background: var(--bg-titlebar);
+  display: flex;
+  align-items: center;
+  gap: $spacing-unit;
+  padding: 0 ($spacing-unit * 1.5);
+
+  &__dots {
+    display: flex;
+    gap: $spacing-unit;
+  }
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+
+    &--r { background: #ff5f57; }
+    &--y { background: #febc2e; }
+    &--g { background: #28c840; }
+  }
+
+  &__title {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--titlebar-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // 手機版抽屜開關（桌面隱藏）
+  &__menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--titlebar-text);
+    font-size: 18px;
+    line-height: 1;
+    padding: math.div($spacing-unit, 2) $spacing-unit;
+    cursor: pointer;
+  }
+}
+
+// ===== 工作區（活動列＋檔案總管＋編輯區）=====
+.workbench {
+  flex: 1;
+  display: flex;
+  min-height: 0; // 讓內部可捲動
+}
+
+// ===== 活動列（最左窄欄）=====
+.activitybar {
+  flex: none;
+  width: $activitybar-w;
+  background: var(--bg-activity);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-unit 0;
+  gap: math.div($spacing-unit, 2);
+
+  a,
+  span,
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $activitybar-w;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-left: 2px solid transparent;
+    color: #858585; // 活動列恆深色，不跟主題
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  // 檔案總管開關：展開時亮＋橘色指示（仿 VS Code active 檢視）
+  &__view {
+    color: #ffffff;
+    border-left-color: $accent-color;
+  }
+
+  a:hover,
+  button:hover {
+    color: #ffffff;
+  }
+
+  &__spacer {
+    margin-top: auto;
+  }
+}
+
+// ===== 檔案總管（＝導覽列）=====
+.explorer {
+  flex: none;
+  width: var(--explorer-w);
+  background: var(--bg-side);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  font-size: 13px;
+  position: relative;
+
+  &__label {
+    padding: ($spacing-unit) ($spacing-unit * 2) math.div($spacing-unit, 2);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  &__project {
+    padding: math.div($spacing-unit, 2) ($spacing-unit * 2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 $spacing-unit;
+  }
+
+  a,
+  &__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: math.div($spacing-unit, 2) + 2;
+    padding: 3px $spacing-unit 3px ($spacing-unit * 3);
+    background: none;
+    border: none;
+    font-size: inherit;
+    font-family: inherit;
+    text-align: left;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--hover);
+    }
+
+    &.is-active {
+      background: var(--selected);
+    }
+  }
+
+  // 檔名旁的中文輔助標籤（給非工程師受眾的路標）
+  &__hint {
+    margin-left: auto;
+    padding-left: $spacing-unit;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+}
+
+// 檔案總管右緣：拖曳調寬熱區（桌面限定，掛在 explorer 內）
+.explorer__resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  cursor: col-resize;
+  z-index: 5;
+
+  &:hover {
+    background: rgba($accent-color, 0.35);
+  }
+}
+
+// 檔案類型迷你圖示（仿 VS Code 副檔名配色）
+.file::before {
+  flex: none;
+  width: 18px;
+  font-family: $font-mono;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.file--json::before { content: "{}"; color: #cbcb41; }
+.file--js::before   { content: "JS"; color: #cbcb41; }
+.file--md::before   { content: "MD"; color: #519aba; }
+.file--html::before { content: "<>"; color: #e37933; }
+.file--img::before  { content: "▦";  color: #a074c4; }
+
+// ===== 編輯區 =====
+.editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+// 分頁列
+.tabs {
+  flex: none;
+  display: flex;
+  background: var(--bg-side);
+  overflow-x: auto;
+  scrollbar-width: thin;
+
+  a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: math.div($spacing-unit, 2) + 2;
+    padding: ($spacing-unit) ($spacing-unit * 1.5);
+    font-size: 13px;
+    color: var(--text-dim);
+    background: var(--bg-side);
+    border-right: 1px solid var(--bg-editor);
+    border-top: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--text);
+
+      .tab-close {
+        opacity: 1;
+      }
+    }
+
+    &.is-active {
+      background: var(--bg-editor);
+      color: var(--text);
+      border-top-color: $accent-color;
+    }
+  }
+}
+
+// 分頁 ×（裝飾：hover 才出現，點了抖一下不真的關）
+.tab-close {
+  opacity: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-dim);
+  transition: opacity 0.1s ease;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.tabs a.shake {
+  animation: tab-shake 0.3s ease;
+}
+
+@keyframes tab-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+// 麵包屑
+.breadcrumbs {
+  flex: none;
+  padding: math.div($spacing-unit, 2) ($spacing-unit * 2);
+  font-size: 12px;
+  color: var(--text-dim);
+
+  span + span::before {
+    content: "›";
+    margin: 0 math.div($spacing-unit, 2) + 2;
+  }
+}
+
+// 內容捲動容器
+.content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+// 主頁的區塊：全寬填滿編輯區（左右僅留基本 padding）
+.vscode .section {
+  padding: ($spacing-unit * 3) ($spacing-unit * 4);
+
+  &:last-of-type {
+    padding-bottom: $spacing-unit * 6;
+  }
+}
+
+// 桌面版：點活動列檔案圖示收合檔案總管
+@media (min-width: ($breakpoint-mobile + 1)) {
+  body.explorer-collapsed {
+    .explorer {
+      display: none;
+    }
+
+    .activitybar__view {
+      color: #858585;
+      border-left-color: transparent;
+    }
+  }
+}
+
+// ===== 程式碼編輯器（#about 的 about.json）=====
+.code-editor {
+  font-family: $font-mono;
+  font-size: 14px;
+  line-height: 2;
+  counter-reset: line;
+  padding: $spacing-unit 0;
+
+  .line {
+    display: block;
+    position: relative;
+    padding-left: 64px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    counter-increment: line;
+
+    &::before {
+      content: counter(line);
+      position: absolute;
+      left: 0;
+      width: 40px;
+      text-align: right;
+      color: var(--text-dim);
+      user-select: none;
+    }
+  }
+
+  // 打字機動畫：is-typing 時整行先隱藏、由 JS 逐行點亮
+  &.is-typing .line {
+    visibility: hidden;
+
+    &.line--shown {
+      visibility: visible;
+    }
+  }
+
+  // 閃爍游標 ▍（動畫進行中掛在最新一行、結束後常駐最後一行）
+  .line--caret::after {
+    content: "▍";
+    color: var(--text);
+    animation: caret-blink 1s step-end infinite;
+  }
+
+  // tagline 那行放大當視覺重點
+  .line--lg {
+    font-size: 17px;
+  }
+
+  // 語法配色
+  .k { color: var(--syn-key); }
+  .s { color: var(--syn-string); }
+  .c { color: var(--syn-comment); font-style: italic; }
+  .n { color: var(--syn-number); }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-editor .line--caret::after {
+    animation: none;
+  }
+}
+
+// about 區的 CTA（深色底上的按鈕列）
+.code-cta {
+  display: flex;
+  gap: $spacing-unit * 1.5;
+  padding: ($spacing-unit * 2) 0 0 64px;
+}
+
+// ===== 預覽面板（其餘區塊：殼深內容亮）=====
+.preview-pane {
+  background: #ffffff;
+  color: $primary-color;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: $spacing-unit;
+    padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
+    background: #f3f3f3;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 12px;
+    color: #616161;
+    font-family: $font-mono;
+  }
+
+  &__body {
+    padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
+  }
+}
+
+// ===== 狀態列 =====
+.statusbar {
+  flex: none;
+  height: $statusbar-h;
+  background: $accent-color;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: $spacing-unit * 2;
+  padding: 0 ($spacing-unit * 1.5);
+  font-size: 12px;
+  font-family: $font-mono;
+  white-space: nowrap;
+  overflow: hidden;
+
+  &__spacer {
+    flex: 1;
+  }
+}
+
+// ===== 命令面板（Ctrl+P / Quick Open）=====
+.cmd-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    border: none;
+    padding: 0;
+    width: 100%;
+  }
+
+  &__panel {
+    position: relative;
+    margin: 48px auto 0;
+    width: min(600px, calc(100vw - 32px));
+    background: var(--bg-side);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+
+  &__input {
+    width: 100%;
+    padding: ($spacing-unit * 1.25) ($spacing-unit * 1.5);
+    background: var(--bg-editor);
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: $font-mono;
+    font-size: 14px;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: math.div($spacing-unit, 2) 0;
+    max-height: 320px;
+    overflow-y: auto;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: $spacing-unit;
+      padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+
+      &.is-selected,
+      &:hover {
+        background: var(--selected);
+      }
+    }
+
+    .cmd-hint {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .cmd-empty {
+      color: var(--text-dim);
+      cursor: default;
+
+      &:hover {
+        background: none;
+      }
+    }
+  }
+}
+
+// ===== 整合終端機（Ctrl+`）=====
+.terminal {
+  flex: none;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-editor);
+  border-top: 1px solid var(--border);
+  font-family: $font-mono;
+  font-size: 13px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
+    background: var(--bg-side);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+
+    button {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 14px;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--text);
+      }
+    }
+  }
+
+  &__out {
+    flex: 1;
+    overflow-y: auto;
+    padding: $spacing-unit ($spacing-unit * 1.5);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+
+    a {
+      color: $accent-color;
+    }
+  }
+
+  &__inputline {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: $spacing-unit;
+    padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5) $spacing-unit;
+  }
+
+  &__prompt {
+    color: $accent-color;
+    white-space: nowrap;
+  }
+
+  input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: inherit;
+  }
+}
+
+// ===== Zen Mode =====
+body.zen {
+  .titlebar,
+  .activitybar,
+  .explorer,
+  .tabs,
+  .breadcrumbs,
+  .statusbar,
+  .terminal {
+    display: none;
+  }
+
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+}
+
+.zen-exit {
+  display: none;
+  position: fixed;
+  top: $spacing-unit * 2;
+  right: $spacing-unit * 2;
+  z-index: 50;
+  padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
+  background: var(--bg-side);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+body.zen .zen-exit {
+  display: block;
+}
+
+// ===== 通知 toast（右下角）=====
+.toast {
+  position: fixed;
+  right: $spacing-unit * 2;
+  bottom: $statusbar-h + $spacing-unit * 2;
+  z-index: 55;
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-unit;
+  width: min(320px, calc(100vw - 32px));
+  padding: ($spacing-unit * 1.5) ($spacing-unit * 2);
+  background: var(--bg-side);
+  border: 1px solid var(--border);
+  border-left: 3px solid $accent-color;
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  font-size: 13px;
+  animation: toast-in 0.25s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-leaving {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  kbd {
+    padding: 1px 5px;
+    background: var(--bg-editor);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: $font-mono;
+    font-size: 11px;
+  }
+
+  &__close {
+    flex: none;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+// ===== photo.jpg 圖片檢視器 =====
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    padding: 0;
+    width: 100%;
+  }
+
+  &__panel {
+    position: relative;
+    width: min(420px, calc(100vw - 48px));
+    background: var(--bg-side);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
+    background: var(--bg-titlebar);
+    color: var(--titlebar-text);
+    font-family: $font-mono;
+    font-size: 12px;
+
+    button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+  }
+
+  &__stage {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e8ecf1, #f7f8fa);
+    color: $text-muted;
+    font-size: 14px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+// ===== 手機抽屜遮罩 =====
+.drawer-overlay {
+  display: none;
+}
+
+// ===== RWD：檔案總管收成抽屜（完整保留編輯器隱喻）=====
+@media (max-width: $breakpoint-mobile) {
+  .titlebar__menu {
+    display: block;
+  }
+
+  .activitybar {
+    width: 40px;
+
+    a,
+    span,
+    button {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  // 手機版：檔案圖示亮暗跟著抽屜開合
+  .activitybar__view {
+    color: #858585;
+    border-left-color: transparent;
+  }
+
+  body.drawer-open .activitybar__view {
+    color: #ffffff;
+    border-left-color: $accent-color;
+  }
+
+  .explorer {
+    position: fixed;
+    top: $titlebar-h;
+    bottom: $statusbar-h;
+    left: 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.4);
+
+    // 放大觸控目標
+    a,
+    .explorer__item {
+      padding-top: $spacing-unit;
+      padding-bottom: $spacing-unit;
+    }
+  }
+
+  // 手機不提供拖寬
+  .explorer__resizer {
+    display: none;
+  }
+
+  body.drawer-open .explorer {
+    transform: none;
+  }
+
+  body.drawer-open .drawer-overlay {
+    display: block;
+    position: fixed;
+    top: $titlebar-h;
+    bottom: $statusbar-h;
+    left: 0;
+    right: 0;
+    z-index: 15;
+    background: rgba(0, 0, 0, 0.45);
+    border: none;
+    padding: 0;
+  }
+
+  .vscode .section {
+    padding: ($spacing-unit * 2) ($spacing-unit * 1.5);
+  }
+
+  .preview-pane__body {
+    padding: ($spacing-unit * 2.5) ($spacing-unit * 2);
+  }
+
+  .code-editor {
+    font-size: 12.5px;
+
+    .line {
+      padding-left: 40px;
+
+      &::before {
+        width: 26px;
+      }
+    }
+
+    .line--lg {
+      font-size: 15px;
+    }
+  }
+
+  .code-cta {
+    padding-left: 40px;
+    flex-wrap: wrap;
+  }
+
+  .statusbar {
+    gap: $spacing-unit * 1.5;
+    font-size: 11px;
+  }
+
+  .terminal {
+    height: 200px;
+  }
+}

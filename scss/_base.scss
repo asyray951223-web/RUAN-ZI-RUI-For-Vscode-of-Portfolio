@@ -1,0 +1,66 @@
+@use "variables" as *;
+
+// ===== 全站基礎 =====
+* {
+  box-sizing: border-box;
+}
+
+// 點錨點連結時平滑捲動（尊重使用者「減少動態」設定）
+// .content 是編輯器版型的實際捲動容器，需一併指定
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  .content {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+  color: $primary-color;
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+// 僅供螢幕閱讀器的隱藏文字（保留語意結構）
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ===== 區塊標題（左側 accent 短豎線）=====
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-unit * 1.5;
+  font-size: 24px;
+  margin: 0 0 $spacing-unit * 3;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 4px;
+    height: 24px;
+    background: $accent-color;
+    border-radius: 2px;
+  }
+}
+
+// ===== 頁尾（子頁用；主頁改用狀態列）=====
+.site-footer {
+  text-align: center;
+  padding: $spacing-unit * 3;
+  color: $text-muted;
+  font-size: 13px;
+}

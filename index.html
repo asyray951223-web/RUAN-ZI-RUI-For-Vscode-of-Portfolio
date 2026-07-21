@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阮梓睿 - 個人網站</title>
+    <meta
+      name="description"
+      content="阮梓睿（RUAN ZI RUI）的個人作品集——銘傳大學資訊管理學系，全端開發 × 介面設計。VS Code 編輯器風格的個人網站。"
+    />
+    <meta property="og:title" content="阮梓睿｜個人作品集" />
+    <meta property="og:description" content="銘傳資管大二｜全端開發 × 介面設計。用網頁把想法，做成真正被使用的產品。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/features.js" defer></script>
+    <script src="js/extras.js" defer></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231e1e1e'/><text x='16' y='23' font-family='monospace' font-size='17' font-weight='bold' fill='%23d85a30' text-anchor='middle'>{}</text></svg>" />
+  </head>
+  <body class="vscode">
+    <div class="vscode-window">
+      <!-- ===== 標題列 ===== -->
+      <header class="titlebar">
+        <span class="titlebar__dots">
+          <span class="titlebar__dot titlebar__dot--r"></span>
+          <span class="titlebar__dot titlebar__dot--y"></span>
+          <span class="titlebar__dot titlebar__dot--g"></span>
+        </span>
+        <h1 class="titlebar__title">阮梓睿（RUAN ZI RUI） — portfolio</h1>
+        <button class="titlebar__menu" id="drawer-toggle" aria-label="開關檔案總管" aria-expanded="false">☰</button>
+      </header>
+
+      <div class="workbench">
+        <!-- ===== 活動列 ===== -->
+        <div class="activitybar">
+          <button class="activitybar__view" id="explorer-toggle" title="開關檔案總管" aria-label="開關檔案總管" aria-expanded="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M15 3H7a2 2 0 0 0-2 2v14" />
+              <rect x="9" y="7" width="10" height="14" rx="1.5" />
+            </svg>
+          </button>
+          <button id="act-search" title="快速開啟（Ctrl+P）" aria-label="開啟命令面板">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button id="act-terminal" title="終端機（Ctrl+`）" aria-label="開關終端機">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+          </button>
+          <span class="activitybar__spacer"></span>
+          <button id="act-theme" title="切換亮／暗主題" aria-label="切換亮暗主題">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
+            </svg>
+          </button>
+          <a href="mailto:asyray951223@gmail.com" aria-label="Email" title="asyray951223@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="GitHub" title="GitHub（連結待填）">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram（連結待填）">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9c-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44z" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- ===== 檔案總管（＝導覽列）===== -->
+        <nav class="explorer" id="explorer" aria-label="網站導覽">
+          <p class="explorer__label">檔案總管</p>
+          <p class="explorer__project">▾ PORTFOLIO</p>
+          <ul>
+            <li><a class="file file--json" href="#about" data-spy data-file="about.json">about.json<span class="explorer__hint">自我介紹</span></a></li>
+            <li><a class="file file--md" href="#resume" data-spy data-file="resume.md">resume.md<span class="explorer__hint">履歷摘要</span></a></li>
+            <li><a class="file file--html" href="#works" data-spy data-file="works.html">works.html<span class="explorer__hint">作品集</span></a></li>
+            <li><a class="file file--js" href="#skills" data-spy data-file="skills.js">skills.js<span class="explorer__hint">技能</span></a></li>
+            <li><a class="file file--md" href="#notes" data-spy data-file="notes.md">notes.md<span class="explorer__hint">學習紀錄</span></a></li>
+            <li><a class="file file--md" href="#activities" data-spy data-file="activities.md">activities.md<span class="explorer__hint">校園經歷</span></a></li>
+            <li><a class="file file--md" href="#goals" data-spy data-file="goals.md">goals.md<span class="explorer__hint">目標願景</span></a></li>
+            <li><a class="file file--html" href="#contact" data-spy data-file="contact.html">contact.html<span class="explorer__hint">聯絡方式</span></a></li>
+            <li><button class="explorer__item file file--img" id="photo-item" title="開啟圖片檢視器">photo.jpg</button></li>
+          </ul>
+          <div class="explorer__resizer" id="explorer-resizer" aria-hidden="true"></div>
+        </nav>
+
+        <!-- ===== 編輯區 ===== -->
+        <div class="editor-area">
+          <nav class="tabs" aria-label="開啟中的檔案">
+            <a class="file file--json" href="#about" data-spy data-file="about.json">about.json<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--md" href="#resume" data-spy data-file="resume.md">resume.md<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--html" href="#works" data-spy data-file="works.html">works.html<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--js" href="#skills" data-spy data-file="skills.js">skills.js<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--md" href="#notes" data-spy data-file="notes.md">notes.md<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--md" href="#activities" data-spy data-file="activities.md">activities.md<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--md" href="#goals" data-spy data-file="goals.md">goals.md<span class="tab-close" aria-hidden="true">×</span></a>
+            <a class="file file--html" href="#contact" data-spy data-file="contact.html">contact.html<span class="tab-close" aria-hidden="true">×</span></a>
+          </nav>
+          <div class="breadcrumbs">
+            <span>PORTFOLIO</span><span id="crumb-file">about.json</span>
+          </div>
+
+          <main class="content" id="content">
+            <!-- 1. 自我介紹（about.json 程式碼視圖）-->
+            <section id="about" class="section">
+              <h2 class="sr-only">自我介紹</h2>
+              <div class="code-editor" aria-label="about.json 內容">
+                <span class="line">{</span>
+                <span class="line line--lg">  <span class="k">"name"</span>: <span class="s">"阮梓睿"</span>,</span>
+                <span class="line">  <span class="k">"identity"</span>: <span class="s">"銘傳大學 資訊管理學系 大二"</span>,</span>
+                <span class="line line--lg">  <span class="k">"tagline"</span>: <span class="s">"用網頁把想法，做成真正被使用的產品。"</span>,</span>
+                <span class="line">  <span class="k">"direction"</span>: [<span class="s">"網頁開發"</span>, <span class="s">"UI/UX 設計"</span>, <span class="s">"資料分析"</span>, <span class="s">"產品規劃"</span>],</span>
+                <span class="line">  <span class="k">"bio"</span>: <span class="s">"主力學習 HTML／CSS（SCSS）、JavaScript 與資料庫系統，喜歡從使用者的角度思考介面與流程，希望在大學期間參與一個真正上線的產品。"</span>,</span>
+                <span class="line">  <span class="k">"stats"</span>: { <span class="k">"作品"</span>: <span class="s">"3+"</span>, <span class="k">"學習中技術"</span>: <span class="s">"5+"</span>, <span class="k">"筆記"</span>: <span class="s">"3+"</span> },</span>
+                <span class="line">  <span class="k">"avatar"</span>: <span class="s">"./photo.jpg"</span>, <span class="c">// 照片待補</span></span>
+                <span class="line"> </span>
+                <span class="line">  <span class="c">// motto</span></span>
+                <span class="line">  <span class="k">"motto"</span>: <span class="s">"先讓自己看懂，再讓別人看懂。"</span></span>
+                <span class="line">}</span>
+              </div>
+              <div class="code-cta">
+                <a class="btn" href="#works">看我的作品</a>
+                <a class="btn btn--ghost" href="#contact">聯絡我</a>
+              </div>
+            </section>
+
+            <!-- 2. 履歷摘要 -->
+            <section id="resume" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 resume.md</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">履歷摘要</h2>
+
+                  <h3>教育背景</h3>
+                  <dl class="timeline">
+                    <dt>
+                      銘傳大學 資訊管理學系
+                      <span class="timeline__period">【待填：在學期間】</span>
+                    </dt>
+                    <dd>相關課程：網頁程式設計、資料結構、資料庫系統【待填：可再補充】</dd>
+                  </dl>
+
+                  <h3>校園與工讀經歷</h3>
+                  <dl class="timeline">
+                    <dt>
+                      【待填：社團／系學會／工讀單位】
+                      <span class="timeline__period">【待填：期間】</span>
+                    </dt>
+                    <dd>【待填：負責項目，例如：活動網頁製作、技術支援、宣傳設計】</dd>
+                  </dl>
+
+                  <a class="btn btn--ghost" href="#">下載完整履歷 PDF（待補檔案）</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. 作品集 -->
+            <section id="works" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 works.html</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">作品集</h2>
+                  <ul class="works-grid">
+                    <li>
+                      <a class="work-card" href="works/work-01.html">
+                        <div class="work-card__cover">封面圖（待補）</div>
+                        <div class="work-card__body">
+                          <h3 class="work-card__title">個人作品集網站</h3>
+                          <p class="work-card__desc">從零打造的個人網站，VS Code 編輯器風格＋RWD。</p>
+                          <ul class="tag-list">
+                            <li class="tag">HTML</li>
+                            <li class="tag">SCSS</li>
+                            <li class="tag">JavaScript</li>
+                          </ul>
+                          <p class="work-card__role">個人專案｜前端＋版面設計</p>
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="work-card" href="#">
+                        <div class="work-card__cover">封面圖（待補）</div>
+                        <div class="work-card__body">
+                          <h3 class="work-card__title">【待填：作品二名稱】</h3>
+                          <p class="work-card__desc">【待填：一句話說明這個作品】</p>
+                          <ul class="tag-list">
+                            <li class="tag">【技術】</li>
+                          </ul>
+                          <p class="work-card__role">【待填：課程作業／團隊專案｜角色】</p>
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="work-card" href="#">
+                        <div class="work-card__cover">封面圖（待補）</div>
+                        <div class="work-card__body">
+                          <h3 class="work-card__title">【待填：作品三名稱】</h3>
+                          <p class="work-card__desc">【待填：一句話說明這個作品】</p>
+                          <ul class="tag-list">
+                            <li class="tag">【技術】</li>
+                          </ul>
+                          <p class="work-card__role">【待填：自主練習／競賽作品｜角色】</p>
+                        </div>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. 技能 -->
+            <section id="skills" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 skills.js</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">技能</h2>
+
+                  <div class="skills-group">
+                    <h3>技術</h3>
+                    <ul class="skill-list">
+                      <li class="skill-pill skill-pill--high">HTML</li>
+                      <li class="skill-pill skill-pill--high">CSS / SCSS</li>
+                      <li class="skill-pill skill-pill--mid">JavaScript</li>
+                      <li class="skill-pill skill-pill--low">Git</li>
+                      <li class="skill-pill skill-pill--low">Python</li>
+                    </ul>
+                  </div>
+
+                  <div class="skills-group">
+                    <h3>工具</h3>
+                    <ul class="skill-list">
+                      <li class="skill-pill skill-pill--mid">VS Code</li>
+                      <li class="skill-pill skill-pill--mid">Notion</li>
+                      <li class="skill-pill skill-pill--low">Figma</li>
+                    </ul>
+                  </div>
+
+                  <div class="skills-group">
+                    <h3>語言</h3>
+                    <ul class="skill-list">
+                      <li class="skill-pill skill-pill--high">中文（母語）</li>
+                      <li class="skill-pill skill-pill--mid">英文【待填：檢定成績】</li>
+                    </ul>
+                  </div>
+
+                  <p class="skills-legend">深色＝常用｜淺色＝熟悉｜描邊＝基礎（學習中）</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. 學習紀錄 -->
+            <section id="notes" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 notes.md</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">學習紀錄</h2>
+                  <ul class="notes-list">
+                    <li>
+                      <time datetime="2026-07">2026/07</time>
+                      <a href="notes/index.html">從 0 完成第一個作品集網站的過程紀錄</a>
+                    </li>
+                    <li>
+                      <time datetime="2026-06">2026/06</time>
+                      <a href="notes/index.html">【待填：筆記標題，例如 SCSS 變數與巢狀整理】</a>
+                    </li>
+                    <li>
+                      <time datetime="2026-05">2026/05</time>
+                      <a href="notes/index.html">【待填：筆記標題，例如 課程／線上課心得】</a>
+                    </li>
+                  </ul>
+                  <a class="notes-more" href="notes/index.html">更多筆記 →</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- 6. 校園與課外經歷 -->
+            <section id="activities" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 activities.md</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">校園與課外經歷</h2>
+                  <ul class="activity-list">
+                    <li>
+                      <strong>【待填：社團名稱與角色】</strong>——
+                      【待填：做了什麼，例如：籌備迎新活動、負責報名系統與宣傳頁面】
+                    </li>
+                    <li>
+                      <strong>【待填：競賽名稱】</strong>——
+                      【待填：參與內容與成果，例如：校內程式競賽，入圍決賽】
+                    </li>
+                    <li>
+                      <strong>【待填：志工／服務學習】</strong>——
+                      【待填：與專業或人格特質的連結】
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. 目標與願景 -->
+            <section id="goals" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 goals.md</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">目標與願景</h2>
+                  <p>
+                    <strong>短期目標：</strong>
+                    在大四前找到前端／全端實習，並持續累積 3～6 個拿得出手的作品。
+                  </p>
+                  <p>
+                    <strong>中長期方向：</strong>
+                    對產品開發的完整流程很有興趣，希望往全端或產品工程師的方向前進，
+                    參與一個真正上線、被使用的產品。
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. 聯絡方式 -->
+            <section id="contact" class="section">
+              <div class="preview-pane">
+                <div class="preview-pane__bar">◫ 預覽 contact.html</div>
+                <div class="preview-pane__body">
+                  <h2 class="section-title">聯絡方式</h2>
+                  <p>
+                    歡迎透過表單留言，或直接寄信到
+                    <a href="mailto:asyray951223@gmail.com">asyray951223@gmail.com</a>。
+                  </p>
+                  <form action="#" method="post">
+                    <div>
+                      <label for="name">姓名</label>
+                      <input type="text" id="name" name="name" required />
+                    </div>
+                    <div>
+                      <label for="email">Email</label>
+                      <input type="email" id="email" name="email" required />
+                    </div>
+                    <div>
+                      <label for="message">留言</label>
+                      <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn">送出</button>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <!-- 整合終端機（Ctrl+`）-->
+          <div class="terminal" id="terminal" hidden>
+            <div class="terminal__bar">
+              <span>終端機 — bash</span>
+              <button id="terminal-close" aria-label="關閉終端機">×</button>
+            </div>
+            <div class="terminal__out" id="terminal-out" aria-live="polite"></div>
+            <div class="terminal__inputline">
+              <span class="terminal__prompt">guest@portfolio:~$</span>
+              <input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="終端機輸入" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手機抽屜遮罩 -->
+      <button class="drawer-overlay" id="drawer-overlay" aria-label="關閉檔案總管" tabindex="-1"></button>
+
+      <!-- ===== 狀態列 ===== -->
+      <footer class="statusbar">
+        <span>⎇ main</span>
+        <span id="status-file">about.json</span>
+        <span id="status-pos">Ln 1, Col 1</span>
+        <span class="statusbar__spacer"></span>
+        <span>UTF-8</span>
+        <span>繁體中文</span>
+        <span>© 2026 阮梓睿</span>
+      </footer>
+    </div>
+
+    <!-- 命令面板（Ctrl+P）-->
+    <div class="cmd-palette" id="cmd-palette" hidden>
+      <button class="cmd-palette__backdrop" data-close tabindex="-1" aria-label="關閉命令面板"></button>
+      <div class="cmd-palette__panel" role="dialog" aria-label="命令面板">
+        <input class="cmd-palette__input" id="cmd-input" type="text" placeholder="輸入檔名或指令（例：作品、theme、zen…）" autocomplete="off" spellcheck="false" />
+        <ul class="cmd-palette__list" id="cmd-list"></ul>
+      </div>
+    </div>
+
+    <!-- 歡迎通知 -->
+    <div class="toast" id="toast" hidden>
+      <div class="toast__body">
+        👋 歡迎！這是阮梓睿的作品集。<br />
+        點左側檔案瀏覽，或按 <kbd>Ctrl+P</kbd> 快速跳轉。<br />
+        偏好亮色介面？點左下角 ☀ 一鍵切換。
+      </div>
+      <button class="toast__close" id="toast-close" aria-label="關閉通知">×</button>
+    </div>
+
+    <!-- photo.jpg 圖片檢視器 -->
+    <div class="photo-viewer" id="photo-viewer" hidden>
+      <button class="photo-viewer__backdrop" data-close tabindex="-1" aria-label="關閉圖片檢視器"></button>
+      <div class="photo-viewer__panel" role="dialog" aria-label="圖片檢視器">
+        <div class="photo-viewer__bar">
+          <span>▦ photo.jpg</span>
+          <button id="photo-close" aria-label="關閉">×</button>
+        </div>
+        <!-- 之後換真照片：把下面的 div 內容改成 <img src="..." alt="阮梓睿的大頭照" /> -->
+        <div class="photo-viewer__stage">大頭照（待補）</div>
+      </div>
+    </div>
+
+    <!-- Zen Mode 離開鈕（body.zen 時顯示）-->
+    <button class="zen-exit" id="zen-exit">離開 Zen 模式（Esc）</button>
+  </body>
+</html>

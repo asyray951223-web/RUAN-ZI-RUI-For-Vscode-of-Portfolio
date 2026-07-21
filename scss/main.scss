@@ -1,0 +1,6 @@
+// 入口檔：只負責組合各 partial（Live Sass Compiler 只編譯不以 _ 開頭的檔案，
+// 所以最終仍只產出一份 styles.css，HTML 的連結不用改）
+@use "base";
+@use "layout";
+@use "vscode";
+@use "components";

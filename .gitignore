@@ -1,0 +1,10 @@
+# 測試與工具暫存
+.playwright-mcp/
+node_modules/
+
+# 編譯 source map（目前不產出，預防性忽略）
+*.css.map
+
+# 作業系統雜物
+.DS_Store
+Thumbs.db
