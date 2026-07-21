@@ -432,11 +432,132 @@ body.vscode.theme-light {
   }
 }
 
-// about 區的 CTA（深色底上的按鈕列）
+// about 區的 CTA（深色底上的按鈕列；分割視圖後主要按鈕在卡片內，此處保留備用）
 .code-cta {
   display: flex;
   gap: $spacing-unit * 1.5;
   padding: ($spacing-unit * 2) 0 0 64px;
+}
+
+// ===== about 區：左碼右卡分割視圖（仿 VS Code Split Editor）=====
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: $spacing-unit * 3;
+  align-items: start;
+}
+
+// 個人資訊預覽卡（本體重用 .preview-pane 白底；文字用固定亮色系，不隨殼主題變）
+.profile-card {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: $spacing-unit;
+    padding: ($spacing-unit * 3) ($spacing-unit * 3);
+  }
+
+  // 佔位 div 與之後的 <img> 共用這組樣式
+  &__avatar {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid $accent-color;
+    background: linear-gradient(135deg, #e8ecf1, #f7f8fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-muted;
+    font-size: 12px;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin: math.div($spacing-unit, 2) 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: $text-muted;
+    }
+  }
+
+  &__identity {
+    margin: 0;
+    font-size: 14px;
+    color: $text-soft;
+  }
+
+  &__tagline {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    color: $text-muted;
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+
+      &:hover {
+        color: $accent-color;
+      }
+    }
+  }
+
+  .tag-list {
+    justify-content: center;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-unit;
+    width: 100%;
+    margin: $spacing-unit 0 0;
+    padding-top: $spacing-unit * 2;
+    border-top: 1px solid $border-color;
+
+    dt {
+      font-size: 22px;
+      font-weight: 700;
+      color: $accent-color;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 12px;
+      color: $text-muted;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-unit;
+    margin-top: $spacing-unit;
+  }
+}
+
+// 中等寬度：右欄縮窄
+@media (max-width: 1100px) {
+  .about-split {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
 }
 
 // ===== 預覽面板（其餘區塊：殼深內容亮）=====
@@ -918,6 +1039,15 @@ body.zen .zen-exit {
   .code-cta {
     padding-left: 40px;
     flex-wrap: wrap;
+  }
+
+  // 分割視圖改單欄：名片卡在前、原始碼在後（可讀性優先）
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    order: -1;
   }
 
   .statusbar {
