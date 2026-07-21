@@ -1,4 +1,6 @@
 @charset "UTF-8";
+/* 此檔案由 scss/main.scss 編譯產生（指令：npx sass scss/main.scss css/styles.css --no-source-map；
+   裝好 Live Sass Compiler 後，改任何 .scss 存檔會自動輸出到這裡）*/
 * {
   box-sizing: border-box;
 }
