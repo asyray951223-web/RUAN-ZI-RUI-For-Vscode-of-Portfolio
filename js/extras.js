@@ -3,7 +3,8 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ===== about.json 打字機動畫＋閃爍游標（每個分頁 session 只播一次）=====
-  const editor = document.querySelector(".code-editor");
+  // 用 [data-typewriter] 屬性選擇器而非視覺 class，讓容器換皮時這段邏輯不用跟著改
+  const editor = document.querySelector("[data-typewriter]");
   const lines = editor ? Array.from(editor.querySelectorAll(".line")) : [];
 
   if (editor && lines.length) {

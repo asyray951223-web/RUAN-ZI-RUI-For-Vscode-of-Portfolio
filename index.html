@@ -114,68 +114,53 @@
             <!-- 1. 自我介紹（about.json 程式碼視圖）-->
             <section id="about" class="section">
               <h2 class="sr-only">自我介紹</h2>
-              <div class="about-split">
-                <div class="code-editor" aria-label="about.json 內容">
-                  <span class="line">{</span>
-                  <span class="line line--lg">  <span class="k">"name"</span>: <span class="s">"阮梓睿"</span>,</span>
-                  <span class="line">  <span class="k">"identity"</span>: <span class="s">"銘傳大學 資訊管理學系 大二"</span>,</span>
-                  <span class="line line--lg">  <span class="k">"tagline"</span>: <span class="s">"用網頁把想法，做成真正被使用的產品。"</span>,</span>
-                  <span class="line">  <span class="k">"direction"</span>: [<span class="s">"網頁開發"</span>, <span class="s">"UI/UX 設計"</span>, <span class="s">"資料分析"</span>, <span class="s">"產品規劃"</span>],</span>
-                  <span class="line">  <span class="k">"bio"</span>: [</span>
-                  <span class="line">    <span class="s">"主力學習 HTML／CSS（SCSS）、JavaScript 與資料庫系統，"</span>,</span>
-                  <span class="line">    <span class="s">"喜歡從使用者的角度思考介面與流程。"</span></span>
-                  <span class="line">  ],</span>
-                  <span class="line">  <span class="k">"stats"</span>: { <span class="k">"作品"</span>: <span class="s">"3+"</span>, <span class="k">"學習中技術"</span>: <span class="s">"5+"</span>, <span class="k">"筆記"</span>: <span class="s">"3+"</span> },</span>
-                  <span class="line">  <span class="k">"avatar"</span>: <span class="s">"./photo.jpg"</span>, <span class="c">// 照片待補</span></span>
-                  <span class="line"> </span>
-                  <span class="line">  <span class="c">// motto</span></span>
-                  <span class="line">  <span class="k">"motto"</span>: <span class="s">"先讓自己看懂，再讓別人看懂。"</span></span>
-                  <span class="line">}</span>
-                </div>
+              <!-- 拆解重組的 about.json：非逐行清單，用大小／粗細做出主次層次 -->
+              <div class="about-collage" aria-label="about.json 內容" data-typewriter>
+                <span class="line about-collage__brace about-collage__brace--open" aria-hidden="true">{</span>
 
-                <!-- 個人資訊預覽卡（about.json 的「渲染結果」）-->
-                <aside class="preview-pane profile-card">
-                  <div class="preview-pane__bar">◫ 預覽 about.json</div>
-                  <div class="preview-pane__body profile-card__body">
-                    <!-- 之後換真照片：把這個 div 改成
-                         <img class="profile-card__avatar" src="assets/img/photo.jpg" alt="阮梓睿的大頭照" /> -->
-                    <div class="profile-card__avatar">照片待補</div>
-                    <h3 class="profile-card__name">
-                      阮梓睿
-                      <span lang="en">RUAN ZI RUI</span>
-                    </h3>
-                    <p class="profile-card__identity">銘傳大學 資訊管理學系 大二</p>
-                    <p class="profile-card__tagline">用網頁把想法，做成真正被使用的產品。</p>
-                    <ul class="profile-card__contact">
-                      <li><a href="mailto:asyray951223@gmail.com">asyray951223@gmail.com</a></li>
-                      <li>GitHub｜Instagram（連結待填）</li>
-                    </ul>
-                    <ul class="tag-list">
-                      <li class="tag">網頁開發</li>
-                      <li class="tag">UI/UX 設計</li>
-                      <li class="tag">資料分析</li>
-                      <li class="tag">產品規劃</li>
-                    </ul>
-                    <dl class="profile-card__stats">
-                      <div>
-                        <dt>3+</dt>
-                        <dd>作品</dd>
-                      </div>
-                      <div>
-                        <dt>5+</dt>
-                        <dd>學習中技術</dd>
-                      </div>
-                      <div>
-                        <dt>3+</dt>
-                        <dd>筆記</dd>
-                      </div>
-                    </dl>
-                    <div class="profile-card__cta">
-                      <a class="btn" href="#works">看我的作品</a>
-                      <a class="btn btn--ghost" href="#contact">聯絡我</a>
-                    </div>
-                  </div>
-                </aside>
+                <span class="line about-collage__block about-collage__block--name">
+                  <span class="about-collage__eyebrow"><span class="k">"name"</span>:</span>
+                  <span class="about-collage__name">
+                    阮梓睿
+                    <span class="about-collage__pinyin">RUAN ZI RUI</span>
+                  </span>
+                </span>
+
+                <span class="line about-collage__block about-collage__block--tagline">
+                  <span class="about-collage__eyebrow"><span class="k">"tagline"</span>:</span>
+                  <span class="about-collage__tagline"><span class="s">用網頁把想法，做成真正被使用的產品。</span></span>
+                </span>
+
+                <span class="line about-collage__block about-collage__block--tags">
+                  <span class="about-collage__eyebrow"><span class="k">"direction"</span>:</span>
+                  <span class="about-collage__tags">
+                    <span class="about-collage__tag">網頁開發</span>
+                    <span class="about-collage__tag">UI/UX 設計</span>
+                    <span class="about-collage__tag">資料分析</span>
+                    <span class="about-collage__tag">產品規劃</span>
+                  </span>
+                </span>
+
+                <span class="line about-collage__block about-collage__block--bio">
+                  <span class="about-collage__eyebrow"><span class="k">"bio"</span>:</span>
+                  <span class="about-collage__bio">主力學習 HTML／CSS（SCSS）、JavaScript 與資料庫系統，喜歡從使用者的角度思考介面與流程。</span>
+                </span>
+
+                <span class="line about-collage__footer about-collage__footer--divider">
+                  <span class="k">"stats"</span>: { <span class="k">"作品"</span>: <span class="s">"3+"</span>, <span class="k">"學習中技術"</span>: <span class="s">"5+"</span>, <span class="k">"筆記"</span>: <span class="s">"3+"</span> },
+                </span>
+
+                <span class="line about-collage__footer">
+                  <span class="k">"avatar"</span>: <span class="s">"./photo.jpg"</span>, <span class="c">// 照片待補</span><br />
+                  <span class="c">// motto</span> <span class="k">"motto"</span>: <span class="s">"先讓自己看懂，再讓別人看懂。"</span>
+                </span>
+
+                <span class="line about-collage__brace about-collage__brace--close" aria-hidden="true">}</span>
+              </div>
+
+              <div class="code-cta">
+                <a class="btn" href="#works">看我的作品</a>
+                <a class="btn btn--ghost" href="#contact">聯絡我</a>
               </div>
             </section>
 
