@@ -146,13 +146,21 @@
                   <span class="about-collage__bio">主力學習 HTML／CSS（SCSS）、JavaScript 與資料庫系統，喜歡從使用者的角度思考介面與流程。</span>
                 </span>
 
-                <span class="line about-collage__footer about-collage__footer--divider">
-                  <span class="k">"stats"</span>: { <span class="k">"作品"</span>: <span class="s">"3+"</span>, <span class="k">"學習中技術"</span>: <span class="s">"5+"</span>, <span class="k">"筆記"</span>: <span class="s">"3+"</span> },
+                <span class="line about-collage__block about-collage__block--avatar">
+                  <span class="about-collage__eyebrow"><span class="k">"avatar"</span>:</span>
+                  <span class="about-collage__avatar">
+                    <img class="about-collage__avatar-img" src="./assets/img/photo.jpg" alt="阮梓睿的大頭照" />
+                    <span class="about-collage__avatar-fallback">照片待補</span>
+                  </span>
                 </span>
 
-                <span class="line about-collage__footer">
-                  <span class="k">"avatar"</span>: <span class="s">"./photo.jpg"</span>, <span class="c">// 照片待補</span><br />
-                  <span class="c">// motto</span> <span class="k">"motto"</span>: <span class="s">"先讓自己看懂，再讓別人看懂。"</span>
+                <span class="line about-collage__block about-collage__block--motto">
+                  <span class="about-collage__eyebrow"><span class="k">"motto"</span>:</span>
+                  <span class="about-collage__motto"><span class="s">先讓自己看懂，再讓別人看懂。</span></span>
+                </span>
+
+                <span class="line about-collage__footer about-collage__footer--divider">
+                  <span class="k">"stats"</span>: { <span class="k">"作品"</span>: <span class="s">"3+"</span>, <span class="k">"學習中技術"</span>: <span class="s">"5+"</span>, <span class="k">"筆記"</span>: <span class="s">"3+"</span> },
                 </span>
 
                 <span class="line about-collage__brace about-collage__brace--close" aria-hidden="true">}</span>
@@ -442,8 +450,10 @@
           <span>▦ photo.jpg</span>
           <button id="photo-close" aria-label="關閉">×</button>
         </div>
-        <!-- 之後換真照片：把下面的 div 內容改成 <img src="..." alt="阮梓睿的大頭照" /> -->
-        <div class="photo-viewer__stage">大頭照（待補）</div>
+        <div class="photo-viewer__stage">
+          <img src="./assets/img/photo.jpg" alt="阮梓睿的大頭照" />
+          <span class="photo-viewer__fallback">大頭照（待補）</span>
+        </div>
       </div>
     </div>
 

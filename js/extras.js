@@ -111,6 +111,17 @@
     photoViewer.querySelector("[data-close]")?.addEventListener("click", () => (photoViewer.hidden = true));
   }
 
+  // 大頭照還沒放進 assets/img/ 前，載入失敗就退回「照片待補」文字，不留破圖 icon
+  // （defer 腳本執行時圖片可能已經 404 完畢，error 事件早就錯過，所以要先補查 complete/naturalWidth）
+  document.querySelectorAll(".about-collage__avatar-img, .photo-viewer__stage img").forEach((img) => {
+    const markEmpty = () => img.closest(".about-collage__avatar, .photo-viewer__stage")?.classList.add("is-empty");
+    if (img.complete && img.naturalWidth === 0) {
+      markEmpty();
+    } else {
+      img.addEventListener("error", markEmpty, { once: true });
+    }
+  });
+
   // ===== 側欄拖曳調寬（桌面限定；寬度夾在 180–400px）=====
   const resizer = document.getElementById("explorer-resizer");
   const activitybarWidth = 48;

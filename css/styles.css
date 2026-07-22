@@ -1,6 +1,4 @@
 @charset "UTF-8";
-/* 此檔案由 scss/main.scss 編譯產生（指令：npx sass scss/main.scss css/styles.css --no-source-map；
-   裝好 Live Sass Compiler 後，改任何 .scss 存檔會自動輸出到這裡）*/
 * {
   box-sizing: border-box;
 }
@@ -426,7 +424,7 @@ body.vscode.theme-light {
 .about-collage {
   position: relative;
   overflow: hidden;
-  padding: 32px 24px 24px;
+  padding: 32px 24px 104px;
   font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
   color: var(--text);
 }
@@ -542,6 +540,68 @@ body.vscode.theme-light {
   line-height: 1.7;
   color: var(--text);
 }
+.about-collage__block--avatar {
+  float: right;
+  width: 128px;
+  margin: 4px 0 16px 20px;
+}
+.about-collage__avatar {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 3px solid #d85a30;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e8ecf1, #f7f8fa);
+  box-shadow: 0 8px 20px rgba(44, 62, 80, 0.12);
+}
+.about-collage__avatar.is-empty .about-collage__avatar-img {
+  display: none;
+}
+.about-collage__avatar:not(.is-empty) .about-collage__avatar-fallback {
+  display: none;
+}
+.about-collage__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-collage__avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  color: #8a8f98;
+}
+.about-collage__block--motto {
+  position: relative;
+  padding: 8px 0 8px 16px;
+}
+.about-collage__block--motto::before {
+  content: "“";
+  position: absolute;
+  left: -4px;
+  top: -22px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--text-dim);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.about-collage__motto {
+  display: block;
+  font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+}
 .about-collage__footer {
   display: block;
   font-size: 12px;
@@ -549,6 +609,7 @@ body.vscode.theme-light {
   color: var(--text-dim);
 }
 .about-collage__footer--divider {
+  clear: both;
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
@@ -572,6 +633,9 @@ body.vscode.theme-light {
 }
 
 @media (max-width: 1100px) {
+  .about-collage {
+    padding-bottom: 72px;
+  }
   .about-collage__brace {
     font-size: 56px;
   }
@@ -589,6 +653,16 @@ body.vscode.theme-light {
   }
   .about-collage__tags {
     justify-content: flex-start;
+  }
+  .about-collage__block--avatar {
+    width: 96px;
+  }
+  .about-collage__motto {
+    font-size: 19px;
+  }
+  .about-collage__block--motto::before {
+    font-size: 48px;
+    top: -16px;
   }
 }
 .preview-pane {
@@ -908,6 +982,7 @@ body.zen .zen-exit {
   cursor: pointer;
 }
 .photo-viewer__stage {
+  position: relative;
   aspect-ratio: 1;
   display: flex;
   align-items: center;
@@ -920,6 +995,19 @@ body.zen .zen-exit {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.photo-viewer__stage.is-empty img {
+  display: none;
+}
+.photo-viewer__stage:not(.is-empty) .photo-viewer__fallback {
+  display: none;
+}
+.photo-viewer__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .drawer-overlay {
@@ -987,7 +1075,7 @@ body.zen .zen-exit {
     padding: 20px 16px;
   }
   .about-collage {
-    padding: 24px 16px 16px;
+    padding: 24px 16px 56px;
   }
   .about-collage__brace {
     font-size: 40px;
@@ -1000,6 +1088,22 @@ body.zen .zen-exit {
   }
   .about-collage__bio {
     font-size: 14px;
+  }
+  .about-collage__block--avatar {
+    float: none;
+    width: 96px;
+    margin: 0 auto 12px;
+  }
+  .about-collage__block--motto {
+    padding-left: 8px;
+  }
+  .about-collage__motto {
+    font-size: 16px;
+  }
+  .about-collage__block--motto::before {
+    font-size: 36px;
+    left: -2px;
+    top: -12px;
   }
   .about-collage__footer {
     font-size: 11px;
