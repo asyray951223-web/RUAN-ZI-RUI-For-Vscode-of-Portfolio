@@ -724,9 +724,12 @@ body.vscode.theme-light {
     user-select: none;
     pointer-events: none;
 
+    // 靠導覽欄底部（而非頂部），避開「RESUME.MD」標籤與樹狀項目文字；
+    // .resume-browser 用 align-items:stretch，導覽欄內容通常比主畫面矮，
+    // 底部天生留白，跟 about-collage 靠 padding 預留空間是同樣的思路
     &--open {
-      top: -6px;
-      left: 6px;
+      bottom: -14px;
+      left: 10px;
     }
 
     &--close {
@@ -910,6 +913,11 @@ body.vscode.theme-light {
 
     &__view {
       padding: ($spacing-unit * 2.5) ($spacing-unit * 2);
+    }
+
+    // 導覽欄收合成單行橫向捲動列後沒有底部留白了，開括號會跟分類列擠在一起
+    &__brace--open {
+      display: none;
     }
   }
 }

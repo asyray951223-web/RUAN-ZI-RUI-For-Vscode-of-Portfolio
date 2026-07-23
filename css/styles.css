@@ -782,8 +782,8 @@ body.vscode.theme-light {
   pointer-events: none;
 }
 .resume-browser__brace--open {
-  top: -6px;
-  left: 6px;
+  bottom: -14px;
+  left: 10px;
 }
 .resume-browser__brace--close {
   bottom: -18px;
@@ -968,6 +968,9 @@ body.vscode.theme-light {
   }
   .resume-browser__view {
     padding: 20px 16px;
+  }
+  .resume-browser__brace--open {
+    display: none;
   }
 }
 .preview-pane {
