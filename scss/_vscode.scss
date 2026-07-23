@@ -7,6 +7,39 @@
 // 配色走 CSS 變數：--*，讓 ⚙ 可即時切換 Dark+ ↔ Light 主題
 // =====================================================
 
+// 捲軸樣式：手把平常透明、hover 容器才淡入 syn-comment 綠，hover 手把本身轉品牌橘
+@mixin scrollbar-combo {
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 5px;
+    transition: background 0.2s ease;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background: var(--syn-comment);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: $accent-color;
+  }
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  &:hover {
+    scrollbar-color: var(--syn-comment) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::-webkit-scrollbar-thumb {
+      transition: none;
+    }
+  }
+}
+
 body.vscode {
   // Dark+（預設）
   --bg-editor: #{$vsc-bg-editor};
@@ -166,6 +199,7 @@ body.vscode.theme-light {
   overflow-y: auto;
   font-size: 13px;
   position: relative;
+  @include scrollbar-combo;
 
   &__label {
     padding: ($spacing-unit) ($spacing-unit * 2) math.div($spacing-unit, 2);
@@ -268,7 +302,7 @@ body.vscode.theme-light {
   display: flex;
   background: var(--bg-side);
   overflow-x: auto;
-  scrollbar-width: thin;
+  @include scrollbar-combo;
 
   a {
     flex: none;
@@ -342,6 +376,7 @@ body.vscode.theme-light {
   flex: 1;
   overflow-y: auto;
   min-height: 0;
+  @include scrollbar-combo;
 }
 
 // 主頁的區塊：全寬填滿編輯區（左右僅留基本 padding）
@@ -366,6 +401,13 @@ body.vscode.theme-light {
     }
   }
 }
+
+// 語法配色 utility（沿用既有色票）：原本巢狀在 .about-collage 內，
+// 現在拉到頂層共用，讓 .resume-browser 等其他區塊也能直接套用同一組顏色。
+.k { color: var(--syn-key); }
+.s { color: var(--syn-string); }
+.c { color: var(--syn-comment); font-style: italic; }
+.n { color: var(--syn-number); }
 
 // ===== about.json 打散重組拼貼（非逐行清單，用大小／粗細做出主次層次）=====
 // 靈感來自 VS Code 但不複製它：只留下標點語彙（大括號／引號／等寬 key／語法配色）
@@ -398,12 +440,6 @@ body.vscode.theme-light {
     color: var(--text);
     animation: caret-blink 1s step-end infinite;
   }
-
-  // 語法配色（沿用既有色票）
-  .k { color: var(--syn-key); }
-  .s { color: var(--syn-string); }
-  .c { color: var(--syn-comment); font-style: italic; }
-  .n { color: var(--syn-number); }
 
   // 開頭／結尾大括號：純裝飾書擋，退到背景當質地（用 text-dim 而非 border，
   // 避免在深色底上因對比過低而完全看不見）
@@ -659,6 +695,225 @@ body.vscode.theme-light {
   }
 }
 
+// ===== resume.md 樹狀導覽（履歷專用，不與 .preview-pane 共用）=====
+// 靈感延續 about-collage：不做卡片包框，直接融入 --bg-editor；程式碼感只留在
+// 麵包屑／語法色標籤／巨大淡化裝飾符號，內容本身維持任何人都看得懂的中文句子。
+.resume-browser {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) 1fr;
+  align-items: stretch;
+  min-height: 360px;
+
+  &__nav {
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    padding: ($spacing-unit * 2) 0;
+  }
+
+  // 巨大低透明度書擋，比照 about-collage__brace 的配方；放在導覽欄背景，
+  // 這裡文字少、留白多，永遠不會跟可讀內容打架
+  &__brace {
+    position: absolute;
+    font-size: 64px;
+    line-height: 1;
+    font-family: $font-mono;
+    color: var(--text-dim);
+    opacity: 0.35;
+    user-select: none;
+    pointer-events: none;
+
+    &--open {
+      top: -6px;
+      left: 6px;
+    }
+
+    &--close {
+      bottom: -18px;
+      right: 10px;
+    }
+  }
+
+  &__nav-label {
+    position: relative;
+    z-index: 1;
+    padding: 0 ($spacing-unit * 2) $spacing-unit;
+    font-family: $font-mono;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  &__tree {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__node {
+    display: flex;
+    align-items: center;
+    gap: math.div($spacing-unit, 2) + 2;
+    width: 100%;
+    padding: $spacing-unit ($spacing-unit * 2);
+    border: none;
+    border-left: 2px solid transparent;
+    background: none;
+    font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    text-align: left;
+    color: var(--text-dim);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--hover);
+    }
+
+    &.is-active {
+      background: var(--selected);
+      border-left-color: $accent-color;
+      color: var(--text);
+
+      .resume-browser__node-icon {
+        color: $accent-color;
+      }
+    }
+  }
+
+  &__node-icon {
+    flex: none;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  &__view {
+    min-width: 0;
+    padding: ($spacing-unit * 3) ($spacing-unit * 4);
+  }
+
+  &__crumb {
+    margin: 0 0 $spacing-unit;
+    font-family: $font-mono;
+    font-size: 12px;
+  }
+
+  &__title {
+    margin: 0 0 ($spacing-unit * 1.5);
+    font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  &__meta {
+    margin: 0 0 ($spacing-unit * 2);
+  }
+
+  &__pill {
+    display: inline-block;
+    margin: 0 $spacing-unit $spacing-unit 0;
+    padding: 3px ($spacing-unit * 1.25);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  &__list {
+    margin: 0 0 ($spacing-unit * 2);
+    padding: 0;
+    list-style: none;
+    font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+
+    li {
+      position: relative;
+      padding-left: $spacing-unit * 2;
+    }
+  }
+
+  &__bullet {
+    position: absolute;
+    left: 0;
+    color: $accent-color;
+    font-size: 11px;
+  }
+
+  // 重點數據／一句話成果：比照 about-collage__block--motto 疊一個巨大淡化引號
+  &__highlight {
+    position: relative;
+    margin: ($spacing-unit * 2) 0 0 ($spacing-unit * 2);
+    padding-left: $spacing-unit;
+    font-family: "Noto Sans TC", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+
+    &::before {
+      content: "\201C";
+      position: absolute;
+      left: -($spacing-unit * 2.5);
+      top: -14px;
+      font-family: $font-mono;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--text-dim);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  }
+}
+
+// 雙欄導覽在窄螢幕會把主畫面擠太窄，問題不是字太大，所以用獨立斷點
+// （跟外層抽屜的 $breakpoint-mobile 無關）直接改單欄堆疊。
+@media (max-width: 640px) {
+  .resume-browser {
+    grid-template-columns: 1fr;
+
+    &__nav {
+      display: flex;
+      flex-direction: column;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: $spacing-unit 0;
+
+      // 手機收合成橫向捲動分類列，比照 .tabs 在窄螢幕的既有手勢
+      .resume-browser__tree {
+        display: flex;
+        overflow-x: auto;
+        @include scrollbar-combo;
+      }
+
+      li {
+        flex: none;
+      }
+    }
+
+    &__node {
+      // 觸控目標夾到 44px（原本 padding 只換算出 ~37px，手機上容易戳到隔壁分類）
+      min-height: 44px;
+      border-left: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+
+      &.is-active {
+        border-left-color: transparent;
+        border-bottom-color: $accent-color;
+      }
+    }
+
+    &__view {
+      padding: ($spacing-unit * 2.5) ($spacing-unit * 2);
+    }
+  }
+}
+
 // ===== 預覽面板（其餘區塊：殼深內容亮）=====
 .preview-pane {
   background: #ffffff;
@@ -831,6 +1086,7 @@ body.vscode.theme-light {
     white-space: pre-wrap;
     word-break: break-word;
     color: var(--text);
+    @include scrollbar-combo;
 
     a {
       color: $accent-color;
@@ -1183,6 +1439,24 @@ body.zen .zen-exit {
 
   .code-cta {
     padding-left: $spacing-unit * 2;
+  }
+
+  .resume-browser {
+    &__brace {
+      font-size: 40px;
+    }
+
+    &__view {
+      padding: ($spacing-unit * 2) ($spacing-unit * 1.5);
+    }
+
+    &__title {
+      font-size: 18px;
+    }
+
+    &__highlight {
+      font-size: 15px;
+    }
   }
 
   .statusbar {

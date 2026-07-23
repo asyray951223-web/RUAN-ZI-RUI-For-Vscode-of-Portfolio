@@ -1,5 +1,6 @@
 # 測試與工具暫存
 .playwright-mcp/
+.superpowers/
 node_modules/
 
 # 編譯 source map（目前不產出，預防性忽略）

@@ -16,6 +16,7 @@
     <script src="js/main.js" defer></script>
     <script src="js/features.js" defer></script>
     <script src="js/extras.js" defer></script>
+    <script src="js/resume.js" defer></script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231e1e1e'/><text x='16' y='23' font-family='monospace' font-size='17' font-weight='bold' fill='%23d85a30' text-anchor='middle'>{}</text></svg>" />
   </head>
   <body class="vscode">
@@ -174,31 +175,128 @@
 
             <!-- 2. 履歷摘要 -->
             <section id="resume" class="section">
-              <div class="preview-pane">
-                <div class="preview-pane__bar">◫ 預覽 resume.md</div>
-                <div class="preview-pane__body">
-                  <h2 class="section-title">履歷摘要</h2>
+              <h2 class="section-title">履歷摘要</h2>
+              <div class="resume-browser" data-resume>
+                <span class="resume-browser__brace resume-browser__brace--open" aria-hidden="true">{</span>
 
-                  <h3>教育背景</h3>
-                  <dl class="timeline">
-                    <dt>
-                      銘傳大學 資訊管理學系
-                      <span class="timeline__period">【待填：在學期間】</span>
-                    </dt>
-                    <dd>相關課程：網頁程式設計、資料結構、資料庫系統【待填：可再補充】</dd>
-                  </dl>
+                <nav class="resume-browser__nav" aria-label="履歷分類">
+                  <p class="resume-browser__nav-label">RESUME.MD</p>
+                  <ul class="resume-browser__tree" role="tablist" aria-orientation="vertical">
+                    <li role="presentation">
+                      <button type="button" id="resume-tab-edu" class="resume-browser__node is-active"
+                              role="tab" aria-selected="true" aria-controls="resume-panel-edu" tabindex="0"
+                              data-resume-tab="edu">
+                        <span class="resume-browser__node-icon" aria-hidden="true">▸</span>教育背景
+                      </button>
+                    </li>
+                    <li role="presentation">
+                      <button type="button" id="resume-tab-intern" class="resume-browser__node"
+                              role="tab" aria-selected="false" aria-controls="resume-panel-intern" tabindex="-1"
+                              data-resume-tab="intern">
+                        <span class="resume-browser__node-icon" aria-hidden="true">▸</span>實習／工讀經歷
+                      </button>
+                    </li>
+                    <li role="presentation">
+                      <button type="button" id="resume-tab-projects" class="resume-browser__node"
+                              role="tab" aria-selected="false" aria-controls="resume-panel-projects" tabindex="-1"
+                              data-resume-tab="projects">
+                        <span class="resume-browser__node-icon" aria-hidden="true">▸</span>專案經歷
+                      </button>
+                    </li>
+                    <li role="presentation">
+                      <button type="button" id="resume-tab-activities" class="resume-browser__node"
+                              role="tab" aria-selected="false" aria-controls="resume-panel-activities" tabindex="-1"
+                              data-resume-tab="activities">
+                        <span class="resume-browser__node-icon" aria-hidden="true">▸</span>校園經歷（精簡版）
+                      </button>
+                    </li>
+                    <li role="presentation">
+                      <button type="button" id="resume-tab-awards" class="resume-browser__node"
+                              role="tab" aria-selected="false" aria-controls="resume-panel-awards" tabindex="-1"
+                              data-resume-tab="awards">
+                        <span class="resume-browser__node-icon" aria-hidden="true">▸</span>證照獎項
+                      </button>
+                    </li>
+                    <li role="presentation">
+                      <button type="button" id="resume-tab-download" class="resume-browser__node"
+                              role="tab" aria-selected="false" aria-controls="resume-panel-download" tabindex="-1"
+                              data-resume-tab="download">
+                        <span class="resume-browser__node-icon" aria-hidden="true">▸</span>下載完整履歷 PDF
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
 
-                  <h3>校園與工讀經歷</h3>
-                  <dl class="timeline">
-                    <dt>
-                      【待填：社團／系學會／工讀單位】
-                      <span class="timeline__period">【待填：期間】</span>
-                    </dt>
-                    <dd>【待填：負責項目，例如：活動網頁製作、技術支援、宣傳設計】</dd>
-                  </dl>
+                <div class="resume-browser__view">
 
-                  <a class="btn btn--ghost" href="#">下載完整履歷 PDF（待補檔案）</a>
+                  <!-- 教育背景：唯一已知真實資料，其餘待填欄位維持原樣 -->
+                  <div class="resume-browser__panel" id="resume-panel-edu" role="tabpanel"
+                       aria-labelledby="resume-tab-edu" data-resume-panel="edu">
+                    <p class="resume-browser__crumb"><span class="k">"education"</span>: <span class="c">// 學歷</span></p>
+                    <dl class="timeline">
+                      <dt>
+                        銘傳大學 資訊管理學系
+                        <span class="timeline__period">【待填：在學期間】</span>
+                      </dt>
+                      <dd>相關課程：網頁程式設計、資料結構、資料庫系統【待填：可再補充】</dd>
+                    </dl>
+                  </div>
+
+                  <!-- 實習／工讀經歷：新分類，全部待填 -->
+                  <div class="resume-browser__panel" id="resume-panel-intern" role="tabpanel"
+                       aria-labelledby="resume-tab-intern" data-resume-panel="intern" hidden>
+                    <p class="resume-browser__crumb"><span class="k">"internship"</span>: <span class="c">// 實習與工讀</span></p>
+                    <dl class="timeline">
+                      <dt>
+                        【待填：公司／單位名稱】
+                        <span class="timeline__period">【待填：期間】</span>
+                      </dt>
+                      <dd>【待填：擔任職位與負責項目】</dd>
+                    </dl>
+                  </div>
+
+                  <!-- 專案經歷：跟 #works 作品集不同，這裡是履歷式精簡條列，不重複作品卡片內容 -->
+                  <div class="resume-browser__panel" id="resume-panel-projects" role="tabpanel"
+                       aria-labelledby="resume-tab-projects" data-resume-panel="projects" hidden>
+                    <p class="resume-browser__crumb"><span class="k">"projects"</span>: <span class="c">// 精簡版，完整作品見「作品集」區塊</span></p>
+                    <dl class="timeline">
+                      <dt>
+                        【待填：專案／作業名稱】
+                        <span class="timeline__period">【待填：期間】</span>
+                      </dt>
+                      <dd>【待填：一句話說明角色與成果】</dd>
+                    </dl>
+                  </div>
+
+                  <!-- 校園經歷（精簡版）：跟 #activities 完整版不同，只列 1-2 條最重要的 -->
+                  <div class="resume-browser__panel" id="resume-panel-activities" role="tabpanel"
+                       aria-labelledby="resume-tab-activities" data-resume-panel="activities" hidden>
+                    <p class="resume-browser__crumb"><span class="k">"campus"</span>: <span class="c">// 精簡版（1–2 條），完整內容見「校園與課外經歷」區塊</span></p>
+                    <ul class="resume-browser__list">
+                      <li><span class="resume-browser__bullet" aria-hidden="true">▸</span>【待填：最重要的一條經歷，例如社團幹部／競賽】</li>
+                    </ul>
+                  </div>
+
+                  <!-- 證照獎項：全新分類，網站目前完全沒有這塊內容 -->
+                  <div class="resume-browser__panel" id="resume-panel-awards" role="tabpanel"
+                       aria-labelledby="resume-tab-awards" data-resume-panel="awards" hidden>
+                    <p class="resume-browser__crumb"><span class="k">"awards"</span>: <span class="c">// 證照與獎項</span></p>
+                    <ul class="resume-browser__list">
+                      <li><span class="resume-browser__bullet" aria-hidden="true">▸</span>【待填：證照／獎項名稱】<span class="c">（【待填：取得年月】）</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- 下載完整履歷 PDF：跟其他分類走同一套互動模型，未來補上檔案只需換 href -->
+                  <div class="resume-browser__panel" id="resume-panel-download" role="tabpanel"
+                       aria-labelledby="resume-tab-download" data-resume-panel="download" hidden>
+                    <p class="resume-browser__crumb"><span class="k">"resume_pdf"</span>: <span class="c">// 完整版本</span></p>
+                    <p class="resume-browser__highlight">一份完整版本，方便列印與投遞。</p>
+                    <a class="btn btn--ghost" href="#">下載完整履歷 PDF（待補檔案）</a>
+                  </div>
+
                 </div>
+
+                <span class="resume-browser__brace resume-browser__brace--close" aria-hidden="true">}</span>
               </div>
             </section>
 

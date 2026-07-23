@@ -26,7 +26,8 @@ Project/
 ├── js/
 │   ├── main.js         # Scrollspy 四處同步、手機抽屜、檔案總管開關
 │   ├── features.js     # 命令面板、終端機、Zen Mode、亮暗主題
-│   └── extras.js       # 打字動畫、通知、Ln/Col、彩蛋
+│   ├── extras.js       # 打字動畫、通知、Ln/Col、彩蛋
+│   └── resume.js       # 履歷區塊樹狀導覽（tab/panel 切換、鍵盤操作）
 └── assets/
     ├── img/            # 照片、作品封面圖
     └── files/          # 履歷 PDF
@@ -41,7 +42,8 @@ Project/
 - **Zen Mode**：隱藏所有介面純閱讀（Esc 離開）
 - **亮暗主題**：⚙ 一鍵切換 Dark+ ↔ Light+，記住偏好
 - **打字機動畫**：進站時 `about.json` 逐行打出（尊重 reduced-motion）
-- **RWD**：≤900px 檔案總管收成抽屜、內容單欄
+- **履歷樹狀導覽**：`#resume` 左側可點選分類（教育背景／實習工讀／專案經歷／校園經歷精簡版／證照獎項／下載 PDF），右側顯示可讀內容，支援方向鍵操作
+- **RWD**：≤900px 檔案總管收成抽屜、內容單欄；`#resume` 另在 ≤640px 收合為橫向捲動分類列
 
 ## 開發
 

@@ -31,10 +31,12 @@
 }
 
 // ===== 履歷時間軸（dl）=====
+// 顏色一律用 CSS 自訂屬性（--border/--text-dim），因為 resume 區塊改版後
+// 直接坐在深色 --bg-editor 上，不能再用寫死的淺色 SCSS 變數。
 .timeline {
   margin: 0 0 $spacing-unit * 3;
   padding-left: $spacing-unit * 3;
-  border-left: 2px solid $border-color;
+  border-left: 2px solid var(--border);
 
   dt {
     position: relative;
@@ -55,14 +57,14 @@
 
   dd {
     margin: math.div($spacing-unit, 2) 0 ($spacing-unit * 3);
-    color: $text-soft;
+    color: var(--text-dim);
     font-size: 14px;
   }
 
   &__period {
     font-weight: 400;
     font-size: 13px;
-    color: $text-muted;
+    color: var(--text-dim);
     margin-left: $spacing-unit;
   }
 }
