@@ -27,7 +27,9 @@ Project/
 │   ├── main.js         # Scrollspy 四處同步、手機抽屜、檔案總管開關
 │   ├── features.js     # 命令面板、終端機、Zen Mode、亮暗主題
 │   ├── extras.js       # 打字動畫、通知、Ln/Col、彩蛋
-│   └── resume.js       # 履歷區塊樹狀導覽（tab/panel 切換、鍵盤操作）
+│   ├── resume.js       # 履歷區塊樹狀導覽（tab/panel 切換、鍵盤操作）
+│   ├── works-data.js   # 作品集資料（新增作品改這裡，不用碰 index.html）
+│   └── works.js        # 作品卡片渲染 + 類型／技術雙維度篩選
 └── assets/
     ├── img/            # 照片、作品封面圖
     └── files/          # 履歷 PDF
@@ -43,6 +45,7 @@ Project/
 - **亮暗主題**：⚙ 一鍵切換 Dark+ ↔ Light+，記住偏好
 - **打字機動畫**：進站時 `about.json` 逐行打出（尊重 reduced-motion）
 - **履歷樹狀導覽**：`#resume` 左側可點選分類（教育背景／實習工讀／專案經歷／校園經歷精簡版／證照獎項／下載 PDF），右側顯示可讀內容，支援方向鍵操作
+- **作品集資料驅動 + 篩選**：`#works` 卡片由 `js/works-data.js` 動態產生，可依「作品類型」（5 分類）與「技術標籤」（自動彙整、隨資料增減）複選篩選，維度間 AND、同維度內 OR
 - **RWD**：≤900px 檔案總管收成抽屜、內容單欄；`#resume` 另在 ≤640px 收合為橫向捲動分類列
 
 ## 開發
@@ -54,10 +57,16 @@ Project/
 
 本機預覽：`npx http-server . -p 8080`，開 `http://localhost:8080/`。
 
+### 新增一個作品
+
+編輯 `js/works-data.js` 的 `window.WORKS_DATA` 陣列，加一個物件即可（欄位說明見檔案內註解），
+不需要修改 `index.html` 的 HTML 結構——首頁卡片與篩選 chip 都是由 `js/works.js` 在執行期動態產生。
+
 ## 待辦
 
 - [ ] 補真實大頭照（`assets/img/`，替換 index.html 與圖片檢視器的佔位）
-- [ ] 作品二、三與封面圖
+- [ ] 補作品二、三的真實內容（`js/works-data.js` 對應物件的 `status` 改成 `"done"`，補上 `href`／`techTags`）
+- [ ] 補作品封面圖（`assets/img/works/`，補齊後把對應物件的 `cover` 欄位從 `null` 改成圖片路徑）
 - [ ] 履歷 PDF（`assets/files/`，接上「下載完整履歷」按鈕）
 - [ ] GitHub／Instagram 個人頁連結（活動列圖示的 `href="#"`）
 - [ ] 補齊頁面中所有【待填】內容

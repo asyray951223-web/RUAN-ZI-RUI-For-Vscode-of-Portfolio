@@ -17,6 +17,8 @@
     <script src="js/features.js" defer></script>
     <script src="js/extras.js" defer></script>
     <script src="js/resume.js" defer></script>
+    <script src="js/works-data.js" defer></script>
+    <script src="js/works.js" defer></script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231e1e1e'/><text x='16' y='23' font-family='monospace' font-size='17' font-weight='bold' fill='%23d85a30' text-anchor='middle'>{}</text></svg>" />
   </head>
   <body class="vscode">
@@ -302,54 +304,24 @@
 
             <!-- 3. 作品集 -->
             <section id="works" class="section">
-              <div class="preview-pane">
-                <div class="preview-pane__bar">◫ 預覽 works.html</div>
-                <div class="preview-pane__body">
-                  <h2 class="section-title">作品集</h2>
-                  <ul class="works-grid">
-                    <li>
-                      <a class="work-card" href="works/work-01.html">
-                        <div class="work-card__cover">封面圖（待補）</div>
-                        <div class="work-card__body">
-                          <h3 class="work-card__title">個人作品集網站</h3>
-                          <p class="work-card__desc">從零打造的個人網站，VS Code 編輯器風格＋RWD。</p>
-                          <ul class="tag-list">
-                            <li class="tag">HTML</li>
-                            <li class="tag">SCSS</li>
-                            <li class="tag">JavaScript</li>
-                          </ul>
-                          <p class="work-card__role">個人專案｜前端＋版面設計</p>
-                        </div>
-                      </a>
-                    </li>
-                    <li>
-                      <a class="work-card" href="#">
-                        <div class="work-card__cover">封面圖（待補）</div>
-                        <div class="work-card__body">
-                          <h3 class="work-card__title">【待填：作品二名稱】</h3>
-                          <p class="work-card__desc">【待填：一句話說明這個作品】</p>
-                          <ul class="tag-list">
-                            <li class="tag">【技術】</li>
-                          </ul>
-                          <p class="work-card__role">【待填：課程作業／團隊專案｜角色】</p>
-                        </div>
-                      </a>
-                    </li>
-                    <li>
-                      <a class="work-card" href="#">
-                        <div class="work-card__cover">封面圖（待補）</div>
-                        <div class="work-card__body">
-                          <h3 class="work-card__title">【待填：作品三名稱】</h3>
-                          <p class="work-card__desc">【待填：一句話說明這個作品】</p>
-                          <ul class="tag-list">
-                            <li class="tag">【技術】</li>
-                          </ul>
-                          <p class="work-card__role">【待填：自主練習／競賽作品｜角色】</p>
-                        </div>
-                      </a>
-                    </li>
-                  </ul>
+              <div class="works-panel">
+                <h2 class="section-title">作品集</h2>
+
+                <div class="work-filter" data-work-filter>
+                  <div class="work-filter__group" role="group" aria-label="依作品類型篩選">
+                    <span class="work-filter__label">類型</span>
+                    <div class="work-filter__chips" data-work-filter-category></div>
+                  </div>
+                  <div class="work-filter__group" role="group" aria-label="依技術標籤篩選">
+                    <span class="work-filter__label">技術</span>
+                    <div class="work-filter__chips" data-work-filter-tech></div>
+                  </div>
+                  <button type="button" class="work-filter__reset" data-work-reset hidden>清除篩選</button>
                 </div>
+                <p class="work-filter__status" data-work-status aria-live="polite"></p>
+
+                <ul class="works-grid" data-works-grid></ul>
+                <noscript><p>此區塊需要開啟 JavaScript 才能顯示作品清單。</p></noscript>
               </div>
             </section>
 

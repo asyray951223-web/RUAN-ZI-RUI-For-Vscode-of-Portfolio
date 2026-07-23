@@ -69,6 +69,11 @@
   }
 }
 
+// ===== 作品集（比照 about-collage/resume-browser：不做卡片外框，直接融入編輯區）=====
+.works-panel {
+  padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
+}
+
 // ===== 作品卡片格 =====
 .works-grid {
   list-style: none;
@@ -83,27 +88,77 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #fff;
-  border: 1px solid $border-color;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.12);
+  &:not(.work-card--placeholder):hover {
+    border-color: $accent-color;
+  }
+
+  // 佔位作品（還沒真的做出來）：虛線＋降低透明度，跟真實作品明顯區隔，
+  // 不要用同樣視覺權重呈現「尚未完成」的內容
+  &--placeholder {
+    border-style: dashed;
+    opacity: 0.6;
+  }
+
+  // 假分頁列：work-01.json + 圓點，呼應「這是一份檔案」的敘事
+  &__tabstrip {
+    display: flex;
+    align-items: center;
+    gap: math.div($spacing-unit, 2);
+    padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
+    background: var(--bg-side);
+    border-bottom: 1px solid var(--border);
+    font-family: $font-mono;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  &__tabstrip-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $accent-color;
   }
 
   &__cover {
+    position: relative;
     aspect-ratio: 16 / 9;
-    background: linear-gradient(135deg, #e8ecf1, #f7f8fa);
+    background: linear-gradient(135deg, var(--bg-side), var(--bg-editor));
     display: flex;
     align-items: center;
     justify-content: center;
-    color: $text-muted;
+    color: var(--text-dim);
     font-size: 13px;
+
+    &.is-empty .work-card__cover-img {
+      display: none;
+    }
+
+    &:not(.is-empty) .work-card__cover-fallback {
+      display: none;
+    }
+  }
+
+  &__cover-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   &__body {
@@ -113,18 +168,107 @@
   &__title {
     margin: 0 0 math.div($spacing-unit, 2);
     font-size: 16px;
+    color: var(--text);
   }
 
   &__desc {
     margin: 0 0 $spacing-unit;
     font-size: 13px;
-    color: $text-soft;
+    color: var(--text-dim);
   }
 
   &__role {
     margin: $spacing-unit 0 0;
     font-size: 12px;
-    color: $text-muted;
+    color: var(--text-dim);
+  }
+
+  // .tag 也被 works/work-01.html（非 body.vscode 殼、沒有 --border/--text-dim
+  // 這組變數）共用，不能直接改 .tag 本體，只在卡片內覆寫
+  .tag {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text-dim);
+  }
+}
+
+// ===== 作品篩選 chip =====
+// 視覺語言比照 .skill-pill，但獨立成新 class：.tag/.skill-pill 是純展示元件，
+// 不該混入可點擊/可 focus 的互動樣式，避免未來誤用造成語意混亂。
+.work-filter {
+  // 類型／技術兩組固定各佔一行（技術標籤詞彙表變長之後，並排容易擠成一團）
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-unit * 1.5;
+  margin: 0 0 $spacing-unit * 2;
+}
+
+.work-filter__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: math.div($spacing-unit, 2);
+}
+
+.work-filter__label {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-right: math.div($spacing-unit, 2);
+}
+
+.work-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: math.div($spacing-unit, 2);
+}
+
+.work-filter__reset {
+  font: inherit;
+  font-size: 12px;
+  color: $accent-color;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.work-filter__status {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0 0 $spacing-unit * 2;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  // 觸控目標夾到 44px（原本 padding 只換算出 ~32px，手機上容易戳到隔壁 chip）
+  min-height: 44px;
+  font: inherit;
+  font-size: 13px;
+  padding: math.div($spacing-unit, 2) ($spacing-unit * 2);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: $accent-color;
+    color: $accent-color;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-color;
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"] {
+    background: $accent-color;
+    border-color: $accent-color;
+    color: #fff;
   }
 }
 
@@ -287,4 +431,11 @@ form {
 // ===== Case Study 內文區塊 =====
 .case-study section {
   margin-bottom: $spacing-unit * 5;
+}
+
+// 作品類型（跟技術 tag-list 分開，語意對應首頁卡片的 work-card__role 分類部分）
+.case-study__category {
+  margin: $spacing-unit 0 0;
+  font-size: 12px;
+  color: $text-muted;
 }
