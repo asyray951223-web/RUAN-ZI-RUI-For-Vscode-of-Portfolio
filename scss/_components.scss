@@ -583,13 +583,106 @@
   }
 }
 
+// ===== 校園與課外經歷（比照 works-panel/skills-panel/notes-panel：不做卡片外框）=====
+.activities-panel {
+  position: relative;
+  padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
+}
+
+.activities-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: $font-mono;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+
+  &--open {
+    top: -6px;
+    right: 8px;
+  }
+
+  // 比照 notes-brace 修正過的定位，避開左對齊內容
+  &--close {
+    bottom: 4px;
+    right: 8px;
+  }
+}
+
 // ===== 校園經歷條列 =====
 .activity-list {
+  list-style: none;
   margin: 0;
-  padding-left: $spacing-unit * 2.5;
+  padding: 0;
 
   li {
-    margin-bottom: $spacing-unit * 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: math.div($spacing-unit, 2) + 2;
+    padding: ($spacing-unit * 1.5) 0;
+    border-bottom: 1px solid var(--border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__bullet {
+    flex: none;
+    margin-top: 5px;
+    font-size: 12px;
+    color: $accent-color;
+  }
+
+  &__badge {
+    flex: none;
+    margin-top: 2px;
+    font-family: $font-mono;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 3px 6px;
+    border-radius: 3px;
+
+    &--club,
+    &--talk {
+      background: rgba(156, 220, 254, 0.15);
+      color: var(--syn-key);
+    }
+
+    &--comp {
+      background: rgba(216, 90, 48, 0.18);
+      color: $accent-color;
+    }
+
+    &--vol,
+    &--intl {
+      background: rgba(206, 145, 120, 0.18);
+      color: var(--syn-string);
+    }
+
+    &--gov,
+    &--camp {
+      background: rgba(181, 206, 168, 0.18);
+      color: var(--syn-number);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  strong {
+    color: var(--text);
+  }
+
+  &__desc {
+    font-size: 13px;
+    color: var(--text-dim);
   }
 }
 
