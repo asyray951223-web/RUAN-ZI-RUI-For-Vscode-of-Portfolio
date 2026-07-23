@@ -1729,12 +1729,45 @@ body.zen .zen-exit {
   color: #5a6572;
 }
 
+.skills-panel {
+  position: relative;
+  padding: 32px 36px;
+}
+
+.skills-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+.skills-brace--open {
+  top: -6px;
+  right: 8px;
+}
+.skills-brace--close {
+  bottom: 4px;
+  left: 8px;
+}
+
 .skills-group {
   margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
 }
-.skills-group h3 {
-  font-size: 15px;
+
+.skills-group__crumb {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 16px;
+  font-weight: 700;
   margin: 0 0 8px;
+}
+.skills-group__crumb .c {
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .skill-list {
@@ -1747,27 +1780,76 @@ body.zen .zen-exit {
 }
 
 .skill-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
   font-size: 13px;
   padding: 4px 16px;
   border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.skill-pill:focus-visible {
+  outline: 2px solid #d85a30;
+  outline-offset: 2px;
 }
 .skill-pill--high {
-  background: #2c3e50;
+  background: #d85a30;
   color: #fff;
 }
 .skill-pill--mid {
-  background: #e8ecf1;
-  color: #2c3e50;
+  background: var(--selected);
+  color: var(--text);
 }
 .skill-pill--low {
   background: transparent;
-  border: 1px solid #e3e6ea;
-  color: #8a8f98;
+  border: 1px dashed var(--border);
+  color: var(--text-dim);
+}
+.skill-pill--low:hover {
+  border-color: #d85a30;
+  color: var(--text);
 }
 
+.skills-detail {
+  margin: 8px 0 16px 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-left: 2px solid #d85a30;
+}
+.skills-detail__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.skills-detail__row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.skills-detail__label {
+  color: var(--syn-key);
+}
+.skills-detail__value {
+  color: var(--text-dim);
+}
+
+@media (max-width: 480px) {
+  .skills-detail__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
 .skills-legend {
   font-size: 12px;
-  color: #8a8f98;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 1;
 }
 
 .notes-list {

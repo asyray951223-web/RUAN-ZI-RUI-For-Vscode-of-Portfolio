@@ -305,13 +305,50 @@
   color: $text-soft;
 }
 
-// ===== 技能 pill（依熟練度：實心／淺色／描邊）=====
+// ===== 技能（比照 works-panel/resume-browser：不做卡片外框，直接融入編輯區）=====
+.skills-panel {
+  position: relative;
+  padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
+}
+
+// 巨大低透明度書擋，位置刻意避開文字：開括號在右上角、合括號在左下角，
+// 都是面板本身天生的留白角落（resume 改版時大括號壓到文字的教訓，這次先避開）
+.skills-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: $font-mono;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+
+  &--open {
+    top: -6px;
+    right: 8px;
+  }
+
+  &--close {
+    bottom: 4px;
+    left: 8px;
+  }
+}
+
 .skills-group {
   margin-bottom: $spacing-unit * 3;
+  position: relative;
+  z-index: 1;
+}
 
-  h3 {
-    font-size: 15px;
-    margin: 0 0 $spacing-unit;
+.skills-group__crumb {
+  font-family: $font-mono;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 $spacing-unit;
+
+  .c {
+    font-size: 12px;
+    font-weight: 400;
   }
 }
 
@@ -325,33 +362,91 @@
 }
 
 .skill-pill {
+  display: inline-flex;
+  align-items: center;
+  // 觸控目標夾到 44px（原本 padding 只換算出 ~30px，手機上容易戳到隔壁 pill）
+  min-height: 44px;
+  font: inherit;
   font-size: 13px;
   padding: math.div($spacing-unit, 2) ($spacing-unit * 2);
   border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:focus-visible {
+    outline: 2px solid $accent-color;
+    outline-offset: 2px;
+  }
 
   // 常用
   &--high {
-    background: $primary-color;
+    background: $accent-color;
     color: #fff;
   }
 
   // 熟悉
   &--mid {
-    background: #e8ecf1;
-    color: $primary-color;
+    background: var(--selected);
+    color: var(--text);
   }
 
-  // 基礎（學習中）
+  // 基礎（學習中）：虛線描邊，呼應全站「尚未完成/佔位」的視覺語彙
   &--low {
     background: transparent;
-    border: 1px solid $border-color;
-    color: $text-muted;
+    border: 1px dashed var(--border);
+    color: var(--text-dim);
+
+    &:hover {
+      border-color: $accent-color;
+      color: var(--text);
+    }
+  }
+}
+
+// 點擊技能展開的詳情：來源／年資頻率／相關作品，key: value 直向對齊
+.skills-detail {
+  margin: $spacing-unit 0 ($spacing-unit * 2) ($spacing-unit * 1.5);
+  padding: $spacing-unit * 1.5;
+  border: 1px solid var(--border);
+  border-left: 2px solid $accent-color;
+
+  &__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: $spacing-unit;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: $spacing-unit;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  &__label {
+    color: var(--syn-key);
+  }
+
+  &__value {
+    color: var(--text-dim);
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-detail__row {
+    grid-template-columns: 1fr;
+    gap: math.div($spacing-unit, 2);
   }
 }
 
 .skills-legend {
   font-size: 12px;
-  color: $text-muted;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 1;
 }
 
 // ===== 學習紀錄列表 =====

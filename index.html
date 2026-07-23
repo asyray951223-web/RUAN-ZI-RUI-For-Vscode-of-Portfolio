@@ -19,6 +19,7 @@
     <script src="js/resume.js" defer></script>
     <script src="js/works-data.js" defer></script>
     <script src="js/works.js" defer></script>
+    <script src="js/skills.js" defer></script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231e1e1e'/><text x='16' y='23' font-family='monospace' font-size='17' font-weight='bold' fill='%23d85a30' text-anchor='middle'>{}</text></svg>" />
   </head>
   <body class="vscode">
@@ -327,41 +328,59 @@
 
             <!-- 4. 技能 -->
             <section id="skills" class="section">
-              <div class="preview-pane">
-                <div class="preview-pane__bar">◫ 預覽 skills.js</div>
-                <div class="preview-pane__body">
-                  <h2 class="section-title">技能</h2>
+              <div class="skills-panel">
+                <span class="skills-brace skills-brace--open" aria-hidden="true">{</span>
+                <h2 class="section-title">技能</h2>
 
-                  <div class="skills-group">
-                    <h3>技術</h3>
-                    <ul class="skill-list">
-                      <li class="skill-pill skill-pill--high">HTML</li>
-                      <li class="skill-pill skill-pill--high">CSS / SCSS</li>
-                      <li class="skill-pill skill-pill--mid">JavaScript</li>
-                      <li class="skill-pill skill-pill--low">Git</li>
-                      <li class="skill-pill skill-pill--low">Python</li>
-                    </ul>
-                  </div>
-
-                  <div class="skills-group">
-                    <h3>工具</h3>
-                    <ul class="skill-list">
-                      <li class="skill-pill skill-pill--mid">VS Code</li>
-                      <li class="skill-pill skill-pill--mid">Notion</li>
-                      <li class="skill-pill skill-pill--low">Figma</li>
-                    </ul>
-                  </div>
-
-                  <div class="skills-group">
-                    <h3>語言</h3>
-                    <ul class="skill-list">
-                      <li class="skill-pill skill-pill--high">中文（母語）</li>
-                      <li class="skill-pill skill-pill--mid">英文【待填：檢定成績】</li>
-                    </ul>
-                  </div>
-
-                  <p class="skills-legend">深色＝常用｜淺色＝熟悉｜描邊＝基礎（學習中）</p>
+                <div class="skills-group">
+                  <h3 class="skills-group__crumb"><span class="k">"技術"</span>: <span class="c">// 【待填：定位描述】</span></h3>
+                  <ul class="skill-list" data-skill-group="tech">
+                    <li><button type="button" class="skill-pill skill-pill--high" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">HTML</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--high" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">CSS / SCSS</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--mid" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">JavaScript</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Git</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Python</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">SQL / 資料庫（MySQL 等）</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">TypeScript</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">React</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Vue.js</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">系統分析與設計 / UML</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">電子商務概論</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">數位行銷／網路行銷</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">金流／物流串接</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">ERP 系統概念</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">資料庫管理系統（DBMS）</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">系統開發生命週期（SDLC）</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tech" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">資訊安全概論</button></li>
+                  </ul>
+                  <div class="skills-detail" id="skills-detail-tech" hidden></div>
                 </div>
+
+                <div class="skills-group">
+                  <h3 class="skills-group__crumb"><span class="k">"工具"</span>: <span class="c">// 【待填：定位描述】</span></h3>
+                  <ul class="skill-list" data-skill-group="tools">
+                    <li><button type="button" class="skill-pill skill-pill--mid" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">VS Code</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--mid" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Notion</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Figma</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Excel（含函數/樞紐分析）</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">PowerPoint</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">Power BI</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--low" aria-expanded="false" aria-controls="skills-detail-tools" data-source="【待填】" data-duration="【待填】" data-work="【待填，或無連結】">電商平台操作（Shopify/EasyStore）</button></li>
+                  </ul>
+                  <div class="skills-detail" id="skills-detail-tools" hidden></div>
+                </div>
+
+                <div class="skills-group">
+                  <h3 class="skills-group__crumb"><span class="k">"語言"</span>: <span class="c">// 【待填：定位描述】</span></h3>
+                  <ul class="skill-list" data-skill-group="lang">
+                    <li><button type="button" class="skill-pill skill-pill--high" aria-expanded="false" aria-controls="skills-detail-lang" data-source="【待填】" data-duration="【待填】" data-work="無連結">中文（母語）</button></li>
+                    <li><button type="button" class="skill-pill skill-pill--mid" aria-expanded="false" aria-controls="skills-detail-lang" data-source="培力英檢 B1" data-duration="【待填】" data-work="無連結">英文（培力英檢 B1）</button></li>
+                  </ul>
+                  <div class="skills-detail" id="skills-detail-lang" hidden></div>
+                </div>
+
+                <p class="skills-legend">深色＝常用｜淺色＝熟悉｜描邊＝基礎（學習中）｜點一下技能看詳情</p>
+                <span class="skills-brace skills-brace--close" aria-hidden="true">}</span>
               </div>
             </section>
 
