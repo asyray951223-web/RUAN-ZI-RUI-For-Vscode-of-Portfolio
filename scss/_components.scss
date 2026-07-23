@@ -491,6 +491,98 @@
   }
 }
 
+// ===== 學習紀錄（比照 works-panel/skills-panel：不做卡片外框，直接融入編輯區）=====
+.notes-panel {
+  position: relative;
+  padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
+}
+
+.notes-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: $font-mono;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+
+  &--open {
+    top: -6px;
+    right: 8px;
+  }
+
+  // 靠右下（而非左下）——「更多筆記→」是左對齊的連結，放左下角會跟它重疊
+  &--close {
+    bottom: 4px;
+    right: 8px;
+  }
+}
+
+// .notes-list 本體（452行起）維持不動，notes/index.html 淺色子頁繼續依賴那組固定
+// 淺色 SCSS 變數；深色版本只在 .notes-panel 底下局部覆寫，避免重演 works 改版時
+// .tag 曾經跨頁共用造成的坑
+.notes-panel {
+  .notes-list li {
+    border-bottom-color: var(--border);
+    position: relative;
+    padding-left: $spacing-unit * 2.5;
+
+    // 時間軸線＋圓點（Git log 手法），線從上一筆一路連到這一筆的圓點
+    &::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 14px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: $accent-color;
+    }
+
+    // 最後一筆不繼續往下拖尾
+    &:last-child::before {
+      bottom: auto;
+      height: 14px;
+    }
+  }
+
+  .notes-list time {
+    color: var(--text-dim);
+  }
+
+  .notes-list a {
+    color: var(--text);
+
+    &:hover {
+      color: $accent-color;
+    }
+  }
+
+  .notes-list__hash {
+    font-size: 12px;
+    font-family: $font-mono;
+    color: $accent-color;
+    margin-right: $spacing-unit;
+  }
+}
+
+@media (max-width: 480px) {
+  .notes-panel .notes-list__hash {
+    display: none;
+  }
+}
+
 // ===== 校園經歷條列 =====
 .activity-list {
   margin: 0;

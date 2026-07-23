@@ -29,7 +29,8 @@ Project/
 │   ├── extras.js       # 打字動畫、通知、Ln/Col、彩蛋
 │   ├── resume.js       # 履歷區塊樹狀導覽（tab/panel 切換、鍵盤操作）
 │   ├── works-data.js   # 作品集資料（新增作品改這裡，不用碰 index.html）
-│   └── works.js        # 作品卡片渲染 + 類型／技術雙維度篩選
+│   ├── works.js        # 作品卡片渲染 + 類型／技術雙維度篩選
+│   └── skills.js       # 技能區塊點擊展開/收合詳情
 └── assets/
     ├── img/            # 照片、作品封面圖
     └── files/          # 履歷 PDF
@@ -46,6 +47,8 @@ Project/
 - **打字機動畫**：進站時 `about.json` 逐行打出（尊重 reduced-motion）
 - **履歷樹狀導覽**：`#resume` 左側可點選分類（教育背景／實習工讀／專案經歷／校園經歷精簡版／證照獎項／下載 PDF），右側顯示可讀內容，支援方向鍵操作
 - **作品集資料驅動 + 篩選**：`#works` 卡片由 `js/works-data.js` 動態產生，可依「作品類型」（5 分類）與「技術標籤」（自動彙整、隨資料增減）複選篩選，維度間 AND、同維度內 OR
+- **技能展開詳情**：`#skills` 點一下技能 pill 展開來源／年資頻率／相關作品，再點一次收合
+- **學習紀錄時間軸**：`#notes` 以 Git log 風格呈現（時間軸線＋假 commit hash 裝飾），日期與標題維持可讀
 - **RWD**：≤900px 檔案總管收成抽屜、內容單欄；`#resume` 另在 ≤640px 收合為橫向捲動分類列
 
 ## 開發
@@ -61,6 +64,12 @@ Project/
 
 編輯 `js/works-data.js` 的 `window.WORKS_DATA` 陣列，加一個物件即可（欄位說明見檔案內註解），
 不需要修改 `index.html` 的 HTML 結構——首頁卡片與篩選 chip 都是由 `js/works.js` 在執行期動態產生。
+
+### 新增一篇學習筆記
+
+全文頁檔名用日期前綴：`notes/YYYY-MM-slug.html`（例如 `notes/2026-07-portfolio-journey.html`）。
+首頁 `#notes` 與 `notes/index.html` 兩處清單目前都用 HTML 註解標記了每則筆記預定的檔名，
+寫好全文頁後記得同步把對應的 `<a href>` 從 `notes/index.html`／`#` 換成真正的檔案路徑。
 
 ## 待辦
 

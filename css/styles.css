@@ -1888,6 +1888,79 @@ body.zen .zen-exit {
   text-decoration: underline;
 }
 
+.notes-panel {
+  position: relative;
+  padding: 32px 36px;
+}
+
+.notes-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+.notes-brace--open {
+  top: -6px;
+  right: 8px;
+}
+.notes-brace--close {
+  bottom: 4px;
+  right: 8px;
+}
+
+.notes-panel .notes-list li {
+  border-bottom-color: var(--border);
+  position: relative;
+  padding-left: 20px;
+}
+.notes-panel .notes-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.notes-panel .notes-list li::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d85a30;
+}
+.notes-panel .notes-list li:last-child::before {
+  bottom: auto;
+  height: 14px;
+}
+.notes-panel .notes-list time {
+  color: var(--text-dim);
+}
+.notes-panel .notes-list a {
+  color: var(--text);
+}
+.notes-panel .notes-list a:hover {
+  color: #d85a30;
+}
+.notes-panel .notes-list__hash {
+  font-size: 12px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: #d85a30;
+  margin-right: 8px;
+}
+
+@media (max-width: 480px) {
+  .notes-panel .notes-list__hash {
+    display: none;
+  }
+}
 .activity-list {
   margin: 0;
   padding-left: 20px;
