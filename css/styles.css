@@ -94,6 +94,8 @@ body.vscode {
   --syn-comment: #6a9955;
   --syn-number: #b5cea8;
   --explorer-w: 240px;
+  --activity-icon: #858585;
+  --activity-icon-active: #ffffff;
   background: var(--bg-editor);
   color: var(--text);
 }
@@ -101,7 +103,7 @@ body.vscode {
 body.vscode.theme-light {
   --bg-editor: #ffffff;
   --bg-side: #f3f3f3;
-  --bg-activity: #2c2c2c;
+  --bg-activity: #f3f3f3;
   --bg-titlebar: #dddddd;
   --titlebar-text: #333333;
   --border: #d4d4d4;
@@ -113,6 +115,8 @@ body.vscode.theme-light {
   --syn-string: #a31515;
   --syn-comment: #008000;
   --syn-number: #098658;
+  --activity-icon: #616161;
+  --activity-icon-active: #1e1e1e;
 }
 
 .vscode-window {
@@ -181,6 +185,7 @@ body.vscode.theme-light {
   flex: none;
   width: 48px;
   background: var(--bg-activity);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -199,18 +204,18 @@ body.vscode.theme-light {
   background: none;
   border: none;
   border-left: 2px solid transparent;
-  color: #858585;
+  color: var(--activity-icon);
 }
 .activitybar button {
   cursor: pointer;
 }
 .activitybar__view {
-  color: #ffffff;
+  color: var(--activity-icon-active);
   border-left-color: #d85a30;
 }
 .activitybar a:hover,
 .activitybar button:hover {
-  color: #ffffff;
+  color: var(--activity-icon-active);
 }
 .activitybar__spacer {
   margin-top: auto;
@@ -1344,11 +1349,11 @@ body.zen .zen-exit {
     height: 40px;
   }
   .activitybar__view {
-    color: #858585;
+    color: var(--activity-icon);
     border-left-color: transparent;
   }
   body.drawer-open .activitybar__view {
-    color: #ffffff;
+    color: var(--activity-icon-active);
     border-left-color: #d85a30;
   }
   .explorer {
@@ -2267,6 +2272,9 @@ body.zen .zen-exit {
   background: rgba(63, 185, 80, 0.15);
   color: #3fb950;
 }
+body.theme-light .contact-issue__state {
+  color: #116329;
+}
 
 .contact-issue__desc {
   color: var(--text);
@@ -2348,6 +2356,9 @@ body.zen .zen-exit {
 @media (max-width: 900px) {
   .contact-panel {
     padding: 20px 16px;
+  }
+  .contact-brace--open {
+    display: none;
   }
 }
 .case-study section {

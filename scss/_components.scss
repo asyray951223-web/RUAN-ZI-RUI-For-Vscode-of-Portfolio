@@ -946,6 +946,12 @@
   padding: 3px 8px;
   background: rgba(63, 185, 80, 0.15);
   color: #3fb950;
+
+  // #3fb950 是 GitHub 深色主題的 Open 綠，淺色背景下對比不足；
+  // 換成 GitHub 淺色主題實際使用的深綠（同樣是借真實色，不是自己配的）
+  body.theme-light & {
+    color: #116329;
+  }
 }
 
 .contact-issue__desc {
@@ -1028,6 +1034,11 @@
 @media (max-width: $breakpoint-mobile) {
   .contact-panel {
     padding: ($spacing-unit * 2.5) ($spacing-unit * 2);
+  }
+
+  // 窄螢幕下標題會換成兩行，跟右上角裝飾大括號重疊，比照 goals 的做法直接隱藏
+  .contact-brace--open {
+    display: none;
   }
 }
 

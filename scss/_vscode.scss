@@ -57,16 +57,18 @@ body.vscode {
   --syn-comment: #{$syn-comment};
   --syn-number: #{$syn-number};
   --explorer-w: #{$explorer-w};
+  --activity-icon: #858585;
+  --activity-icon-active: #ffffff;
 
   background: var(--bg-editor);
   color: var(--text);
 }
 
-// Light 主題（⚙ 切換；活動列維持深色，仿 VS Code Light+）
+// Light 主題（⚙ 切換；活動列跟著換成 VS Code Light+ 實際的淺灰底）
 body.vscode.theme-light {
   --bg-editor: #ffffff;
   --bg-side: #f3f3f3;
-  --bg-activity: #2c2c2c;
+  --bg-activity: #f3f3f3;
   --bg-titlebar: #dddddd;
   --titlebar-text: #333333;
   --border: #d4d4d4;
@@ -78,6 +80,8 @@ body.vscode.theme-light {
   --syn-string: #a31515;
   --syn-comment: #008000;
   --syn-number: #098658;
+  --activity-icon: #616161;
+  --activity-icon-active: #1e1e1e;
 }
 
 .vscode-window {
@@ -149,6 +153,7 @@ body.vscode.theme-light {
   flex: none;
   width: $activitybar-w;
   background: var(--bg-activity);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -167,7 +172,7 @@ body.vscode.theme-light {
     background: none;
     border: none;
     border-left: 2px solid transparent;
-    color: #858585; // 活動列恆深色，不跟主題
+    color: var(--activity-icon);
   }
 
   button {
@@ -176,13 +181,13 @@ body.vscode.theme-light {
 
   // 檔案總管開關：展開時亮＋橘色指示（仿 VS Code active 檢視）
   &__view {
-    color: #ffffff;
+    color: var(--activity-icon-active);
     border-left-color: $accent-color;
   }
 
   a:hover,
   button:hover {
-    color: #ffffff;
+    color: var(--activity-icon-active);
   }
 
   &__spacer {
@@ -1318,12 +1323,12 @@ body.zen .zen-exit {
 
   // 手機版：檔案圖示亮暗跟著抽屜開合
   .activitybar__view {
-    color: #858585;
+    color: var(--activity-icon);
     border-left-color: transparent;
   }
 
   body.drawer-open .activitybar__view {
-    color: #ffffff;
+    color: var(--activity-icon-active);
     border-left-color: $accent-color;
   }
 
