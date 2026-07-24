@@ -483,20 +483,75 @@
 
             <!-- 7. 目標與願景 -->
             <section id="goals" class="section">
-              <div class="preview-pane">
-                <div class="preview-pane__bar">◫ 預覽 goals.md</div>
-                <div class="preview-pane__body">
-                  <h2 class="section-title">目標與願景</h2>
-                  <p>
-                    <strong>短期目標：</strong>
-                    在大四前找到前端／全端實習，並持續累積 3～6 個拿得出手的作品。
-                  </p>
-                  <p>
-                    <strong>中長期方向：</strong>
-                    對產品開發的完整流程很有興趣，希望往全端或產品工程師的方向前進，
-                    參與一個真正上線、被使用的產品。
-                  </p>
+              <div class="goals-panel">
+                <span class="goals-brace goals-brace--open" aria-hidden="true">{</span>
+                <h2 class="section-title">目標與願景</h2>
+
+                <div class="goals-terminal">
+                  <div class="goals-pane">
+                    <p class="goals-pane__title">
+                      <span class="goals-pane__prompt">$ cat now.md</span>
+                      <span class="goals-pane__caption">現在進行式</span>
+                    </p>
+                    <dl class="goals-fields">
+                      <dt><span class="goals-fields__mark" aria-hidden="true">#</span>短期目標</dt>
+                      <dd>
+                        在大四前找到前端／全端實習，並持續累積 3～6 個拿得出手的作品。
+                      </dd>
+                      <dt><span class="goals-fields__mark" aria-hidden="true">#</span>想加強的能力</dt>
+                      <dd>【待填：想加強的能力／學習計畫，例如後端框架、系統設計、雲端部署等】</dd>
+                    </dl>
+                  </div>
+
+                  <span class="goals-terminal__arrow" aria-hidden="true">→</span>
+
+                  <div class="goals-pane">
+                    <p class="goals-pane__title">
+                      <span class="goals-pane__prompt">$ cat future.md</span>
+                      <span class="goals-pane__caption">未來藍圖</span>
+                    </p>
+                    <dl class="goals-fields">
+                      <dt><span class="goals-fields__mark" aria-hidden="true">#</span>中長期方向</dt>
+                      <dd>
+                        對產品開發的完整流程很有興趣，希望往全端或產品工程師的方向前進，
+                        參與一個真正上線、被使用的產品。
+                      </dd>
+                      <dt><span class="goals-fields__mark" aria-hidden="true">#</span>理想工作環境</dt>
+                      <dd>【待填：理想產業／公司類型或工作環境】</dd>
+                      <dt><span class="goals-fields__mark" aria-hidden="true">#</span>長期職涯願景（5-10 年）</dt>
+                      <dd>【待填：長期職涯願景】</dd>
+                    </dl>
+                  </div>
                 </div>
+
+                <p class="goals-roadmap__intro">
+                  <span class="goals-roadmap__prompt">$ career --roadmap --status</span>
+                  <span class="goals-roadmap__caption">具體里程碑</span>
+                </p>
+                <ol class="goals-roadmap">
+                  <li class="goals-roadmap__stage is-done">
+                    <span class="goals-roadmap__dot" aria-hidden="true"></span>
+                    <span class="goals-roadmap__year">現在</span>
+                    <span class="goals-roadmap__label">實習準備</span>
+                  </li>
+                  <li class="goals-roadmap__stage">
+                    <span class="goals-roadmap__dot" aria-hidden="true"></span>
+                    <span class="goals-roadmap__year">【待填】</span>
+                    <span class="goals-roadmap__label">【待填：里程碑 1】</span>
+                  </li>
+                  <li class="goals-roadmap__stage">
+                    <span class="goals-roadmap__dot" aria-hidden="true"></span>
+                    <span class="goals-roadmap__year">【待填】</span>
+                    <span class="goals-roadmap__label">【待填：里程碑 2】</span>
+                  </li>
+                  <li class="goals-roadmap__stage">
+                    <span class="goals-roadmap__dot" aria-hidden="true"></span>
+                    <span class="goals-roadmap__year">【待填】</span>
+                    <span class="goals-roadmap__label">【待填：里程碑 3（長期願景）】</span>
+                  </li>
+                </ol>
+
+                <span class="goals-brace goals-brace--close" aria-hidden="true">}</span>
               </div>
             </section>
 

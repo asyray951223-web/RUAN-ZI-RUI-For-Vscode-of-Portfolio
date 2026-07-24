@@ -2045,6 +2045,198 @@ body.zen .zen-exit {
   color: var(--text-dim);
 }
 
+.goals-panel {
+  position: relative;
+  padding: 32px 36px;
+}
+
+.goals-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+.goals-brace--open {
+  top: -6px;
+  right: 8px;
+}
+.goals-brace--close {
+  bottom: 4px;
+  right: 8px;
+}
+
+.goals-terminal {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 0 24px;
+  margin: 24px 0;
+}
+
+.goals-terminal__arrow {
+  align-self: center;
+  padding-top: 40px;
+  font-size: 20px;
+  color: var(--text-dim);
+}
+
+.goals-pane__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 16px;
+}
+
+.goals-pane__prompt,
+.goals-roadmap__prompt,
+.goals-fields dt {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 12px;
+  color: var(--syn-comment);
+}
+
+.goals-pane__caption {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.goals-fields {
+  margin: 0;
+}
+.goals-fields dt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 16px 0 4px;
+}
+.goals-fields dt:first-child {
+  margin-top: 0;
+}
+.goals-fields dd {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.goals-fields__mark {
+  color: var(--text-dim);
+}
+
+.goals-roadmap__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 32px 0 16px;
+}
+
+.goals-roadmap__caption {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.goals-roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0 24px 0 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.goals-roadmap__stage {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+.goals-roadmap__stage:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -50%;
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+.goals-roadmap__stage.is-done .goals-roadmap__dot {
+  background: #d85a30;
+  border-color: #d85a30;
+}
+
+.goals-roadmap__dot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2px solid var(--text-dim);
+}
+
+.goals-roadmap__year {
+  display: block;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 11px;
+  color: var(--syn-number);
+}
+
+.goals-roadmap__label {
+  display: block;
+  margin-top: 2px;
+  padding: 0 4px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 900px) {
+  .goals-panel {
+    padding: 20px 16px;
+  }
+  .goals-terminal {
+    grid-template-columns: 1fr;
+    gap: 24px 0;
+  }
+  .goals-terminal__arrow {
+    display: none;
+  }
+  .goals-brace--close {
+    display: none;
+  }
+  .goals-roadmap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-right: 0;
+  }
+  .goals-roadmap__stage {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    text-align: left;
+  }
+  .goals-roadmap__stage::before {
+    display: none;
+  }
+  .goals-roadmap__dot {
+    flex: none;
+    align-self: center;
+    margin: 0;
+  }
+  .goals-roadmap__year {
+    flex: none;
+  }
+  .goals-roadmap__label {
+    text-align: left;
+    padding: 0;
+  }
+}
 form div {
   margin-bottom: 16px;
 }
