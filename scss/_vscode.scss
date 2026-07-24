@@ -695,7 +695,7 @@ body.vscode.theme-light {
   }
 }
 
-// ===== resume.md 樹狀導覽（履歷專用，不與 .preview-pane 共用）=====
+// ===== resume.md 樹狀導覽（履歷專用元件）=====
 // 靈感延續 about-collage：不做卡片包框，直接融入 --bg-editor；程式碼感只留在
 // 麵包屑／語法色標籤／巨大淡化裝飾符號，內容本身維持任何人都看得懂的中文句子。
 .resume-browser {
@@ -919,31 +919,6 @@ body.vscode.theme-light {
     &__brace--open {
       display: none;
     }
-  }
-}
-
-// ===== 預覽面板（其餘區塊：殼深內容亮）=====
-.preview-pane {
-  background: #ffffff;
-  color: $primary-color;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-
-  &__bar {
-    display: flex;
-    align-items: center;
-    gap: $spacing-unit;
-    padding: math.div($spacing-unit, 2) ($spacing-unit * 1.5);
-    background: #f3f3f3;
-    border-bottom: 1px solid #e0e0e0;
-    font-size: 12px;
-    color: #616161;
-    font-family: $font-mono;
-  }
-
-  &__body {
-    padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
   }
 }
 
@@ -1394,10 +1369,6 @@ body.zen .zen-exit {
 
   .vscode .section {
     padding: ($spacing-unit * 2) ($spacing-unit * 1.5);
-  }
-
-  .preview-pane__body {
-    padding: ($spacing-unit * 2.5) ($spacing-unit * 2);
   }
 
   // 分割視圖的單欄收合已在 1100px 斷點處理；這裡再進一步縮小手機上的拼貼字級

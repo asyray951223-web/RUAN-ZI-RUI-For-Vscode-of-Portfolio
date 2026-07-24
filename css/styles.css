@@ -973,28 +973,6 @@ body.vscode.theme-light {
     display: none;
   }
 }
-.preview-pane {
-  background: #ffffff;
-  color: #2c3e50;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.preview-pane__bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  background: #f3f3f3;
-  border-bottom: 1px solid #e0e0e0;
-  font-size: 12px;
-  color: #616161;
-  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
-}
-.preview-pane__body {
-  padding: 32px 36px;
-}
-
 .statusbar {
   flex: none;
   height: 24px;
@@ -1409,9 +1387,6 @@ body.zen .zen-exit {
   .vscode .section {
     padding: 16px 12px;
   }
-  .preview-pane__body {
-    padding: 20px 16px;
-  }
   .about-collage {
     padding: 24px 16px 56px;
   }
@@ -1490,6 +1465,13 @@ body.zen .zen-exit {
 }
 .btn--ghost:hover {
   background: rgba(216, 90, 48, 0.08);
+  opacity: 1;
+}
+.btn--issue {
+  background: #238636;
+}
+.btn--issue:hover {
+  background: #2ea043;
   opacity: 1;
 }
 
@@ -2237,23 +2219,137 @@ body.zen .zen-exit {
     padding: 0;
   }
 }
-form div {
+.contact-panel {
+  position: relative;
+  padding: 32px 36px;
+}
+
+.contact-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+.contact-brace--open {
+  top: -6px;
+  right: 8px;
+}
+.contact-brace--close {
+  bottom: 4px;
+  right: 8px;
+}
+
+.contact-issue__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.contact-issue__head .section-title {
+  margin: 0;
+}
+
+.contact-issue__state,
+.contact-label {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.contact-issue__state {
+  flex: none;
+  padding: 3px 8px;
+  background: rgba(63, 185, 80, 0.15);
+  color: #3fb950;
+}
+
+.contact-issue__desc {
+  color: var(--text);
+  margin: 0 0 16px;
+}
+
+.contact-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 16px;
 }
-form label {
+
+.contact-label {
+  padding: 3px 10px;
+}
+.contact-label--a {
+  background: rgba(216, 90, 48, 0.18);
+  color: #d85a30;
+}
+.contact-label--b {
+  background: rgba(156, 220, 254, 0.15);
+  color: var(--syn-key);
+}
+
+.contact-template {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+.contact-template p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.9;
+}
+
+.contact-template__key {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: var(--syn-comment);
+  margin-right: 2px;
+}
+
+.contact-form div {
+  margin-bottom: 16px;
+}
+.contact-form label {
   display: block;
   margin-bottom: 4px;
   font-size: 14px;
+  color: var(--text-dim);
 }
-form input,
-form textarea {
+.contact-form input,
+.contact-form textarea {
   width: 100%;
   padding: 8px;
-  border: 1px solid #ccc;
+  background: var(--bg-side);
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 14px;
+  color: var(--text);
+  font-family: inherit;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #d85a30;
+  box-shadow: 0 0 0 2px rgba(216, 90, 48, 0.25);
 }
 
+.contact-form__notice {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--syn-comment);
+}
+
+@media (max-width: 900px) {
+  .contact-panel {
+    padding: 20px 16px;
+  }
+}
 .case-study section {
   margin-bottom: 40px;
 }

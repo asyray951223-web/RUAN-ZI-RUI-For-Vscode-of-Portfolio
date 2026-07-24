@@ -28,6 +28,16 @@
       opacity: 1;
     }
   }
+
+  // 借用 GitHub 真實 issue/merge 按鈕綠，強化聯絡表單「開 Issue」的視覺引用
+  &--issue {
+    background: #238636;
+
+    &:hover {
+      background: #2ea043;
+      opacity: 1;
+    }
+  }
 }
 
 // ===== 履歷時間軸（dl）=====
@@ -891,8 +901,94 @@
   }
 }
 
-// ===== 聯絡表單 =====
-form {
+// ===== 聯絡方式（GitHub Issue／PR 邀請風格）=====
+.contact-panel {
+  position: relative;
+  padding: ($spacing-unit * 4) ($spacing-unit * 4.5);
+}
+
+.contact-brace {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  font-family: $font-mono;
+  color: var(--text-dim);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+
+  &--open { top: -6px; right: 8px; }
+  &--close { bottom: 4px; right: 8px; }
+}
+
+.contact-issue__head {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-unit;
+  margin-bottom: $spacing-unit;
+
+  .section-title {
+    margin: 0;
+  }
+}
+
+// Issue 狀態徽章／開放事項 label 共用同一套圓角徽章語彙
+.contact-issue__state,
+.contact-label {
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.contact-issue__state {
+  flex: none;
+  padding: 3px 8px;
+  background: rgba(63, 185, 80, 0.15);
+  color: #3fb950;
+}
+
+.contact-issue__desc {
+  color: var(--text);
+  margin: 0 0 ($spacing-unit * 2);
+}
+
+.contact-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-unit;
+  margin-bottom: $spacing-unit * 2;
+}
+
+.contact-label {
+  padding: 3px 10px;
+
+  &--a { background: rgba(216, 90, 48, 0.18); color: $accent-color; }
+  &--b { background: rgba(156, 220, 254, 0.15); color: var(--syn-key); }
+}
+
+.contact-template {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: ($spacing-unit * 1.5) ($spacing-unit * 2);
+  margin-bottom: $spacing-unit * 3;
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.9;
+  }
+}
+
+.contact-template__key {
+  font-family: $font-mono;
+  color: var(--syn-comment);
+  margin-right: 2px;
+}
+
+.contact-form {
   div {
     margin-bottom: $spacing-unit * 2;
   }
@@ -901,15 +997,37 @@ form {
     display: block;
     margin-bottom: math.div($spacing-unit, 2);
     font-size: 14px;
+    color: var(--text-dim);
   }
 
   input,
   textarea {
     width: 100%;
     padding: $spacing-unit;
-    border: 1px solid #ccc;
+    background: var(--bg-side);
+    border: 1px solid var(--border);
     border-radius: 4px;
     font-size: 14px;
+    color: var(--text);
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: $accent-color;
+      box-shadow: 0 0 0 2px rgba($accent-color, 0.25);
+    }
+  }
+}
+
+.contact-form__notice {
+  margin: ($spacing-unit * 1.5) 0 0;
+  font-size: 13px;
+  color: var(--syn-comment);
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .contact-panel {
+    padding: ($spacing-unit * 2.5) ($spacing-unit * 2);
   }
 }
 
